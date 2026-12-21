@@ -1,0 +1,85 @@
+# Eigenes Halcyon-Theme: erbt von Halcyon Glass und ändert Farben, Schrift und Form.
+# Den farbigen Hintergrund malt Halcyon im Glass-Stil aus halcyon-accent, -purple,
+# -cyan, -orange und -teal. Hier neutral wie GlassHome: helle Mitte, dunklere Ränder.
+# Nach jeder Änderung: Entwicklerwerkzeuge > YAML > Themes neu laden.
+Halcyon Teal Coasting24:
+  coasting24: "on"
+  coasting24-snow: "off"
+  halcyon-extends: Glass
+  halcyon-font: '"Figtree", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif'
+  halcyon-font-display: '"Figtree", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif'
+  halcyon-num-font: '"Figtree", -apple-system, BlinkMacSystemFont, sans-serif'
+  halcyon-round: "1.35"
+  halcyon-blur: "2.2"
+  modes:
+    light:
+      # Seitenbild wie GlassHome (Bild + Vignette), gesetzt über /local/halcyon-coasting-bg.js
+      coasting-page: "on"
+      coasting-page-bg: "radial-gradient(75% 70% at 50% 45%, rgba(0,0,0,0) 40%, rgba(0,0,0,0.59) 100%), url('/local/halcyon-bg.webp') center / cover no-repeat"
+      # GlassHome-Formel (.glass): 1-px-Rand, je eine feine Lichtkante
+      # an Licht- und Gegenseite, weicher Schein oben innen, leichter Schatten unten innen,
+      # Glanz oben rechts, schräger Schatten außen nach links unten, Blur ~23 px.
+      halcyon-bg: "#f4f4f4"
+      halcyon-bg-2: "#ebebeb"
+      halcyon-surface: "rgba(232, 234, 237, 0.55)"
+      halcyon-surface-2: "rgba(255, 255, 255, 0.40)"
+      halcyon-surface-3: "rgba(255, 255, 255, 0.60)"
+      halcyon-card-shadow: "-7.66px 6.43px 30px -16px rgba(0,0,0,0.52), inset -0.77px 0.64px 0 rgba(255,255,255,0.325), inset -0.25px 2.8px 5px -3px rgba(255,255,255,0.0975), inset 0.25px -2.8px 4px -2px rgba(0,0,0,0.0234), inset 0.77px -0.64px 0 rgba(255,255,255,0.325), inset 0 28px 36px -16px rgba(255,255,255,0.51)"
+      halcyon-tile-shadow: "inset -0.766px 0.6428px 0 rgba(255, 255, 255, 0.325), inset -0.2464px 2.8176px 5px -3px rgba(255, 255, 255, 0.0975), inset 0.2464px -2.8176px 4px -2px rgba(0, 0, 0, 0.0234), inset 0.766px -0.6428px 0 rgba(255, 255, 255, 0.325), inset 0 0 0 1px rgba(219, 219, 219, 0.6), inset 0 28px 36px -16px rgba(255, 255, 255, 0.51)"
+      coasting24-button-shadow: "inset -0.766px 0.6428px 0 rgba(255, 255, 255, 0.325), inset -0.2464px 2.8176px 5px -3px rgba(255, 255, 255, 0.0975), inset 0.2464px -2.8176px 4px -2px rgba(0, 0, 0, 0.0234), inset 0.766px -0.6428px 0 rgba(255, 255, 255, 0.325), inset 0 0 0 1px rgba(219, 219, 219, 0.6), inset 0 28px 36px -16px rgba(255, 255, 255, 0.51)"
+      card-background-color: "rgba(232, 234, 237, 0.55)"
+      ha-card-background: "radial-gradient(120% 120% at 64% 1.5%, rgba(255, 255, 255, 0.10), transparent 58%), linear-gradient(rgba(232, 234, 237, 0.55), rgba(232, 234, 237, 0.55))"
+      ha-card-border-color: "rgba(219, 219, 219, 0.6)"
+      ha-card-border-width: "1px"
+      halcyon-blur: "0.55"
+      halcyon-text: "#16191d"
+      halcyon-text-2: "#3a4148"
+      halcyon-accent: "#127a8c"
+      halcyon-accent-text: "#0c5a68"
+      halcyon-purple: "#f4f4f4"
+      halcyon-cyan: "#f4f4f4"
+      halcyon-orange: "#f4f4f4"
+      halcyon-teal: "#f4f4f4"
+      halcyon-on: "rgba(18, 122, 140, 0.26)"
+      halcyon-on-ink: "#0b3d46"
+      halcyon-on-shadow: "inset -0.766px 0.6428px 0 rgba(255, 255, 255, 0.325), inset -0.2464px 2.8176px 5px -3px rgba(255, 255, 255, 0.0975), inset 0.2464px -2.8176px 4px -2px rgba(0, 0, 0, 0.0234), inset 0.766px -0.6428px 0 rgba(255, 255, 255, 0.325), inset 0 0 0 1px rgba(219, 219, 219, 0.6), inset 0 28px 36px -16px rgba(255, 255, 255, 0.51)"
+      halcyon-nav-on: "rgba(18, 122, 140, 0.26)"
+      halcyon-nav-on-ink: "#0b3d46"
+      halcyon-nav-on-shadow: "inset -0.766px 0.6428px 0 rgba(255, 255, 255, 0.325), inset -0.2464px 2.8176px 5px -3px rgba(255, 255, 255, 0.0975), inset 0.2464px -2.8176px 4px -2px rgba(0, 0, 0, 0.0234), inset 0.766px -0.6428px 0 rgba(255, 255, 255, 0.325), inset 0 0 0 1px rgba(219, 219, 219, 0.6), inset 0 28px 36px -16px rgba(255, 255, 255, 0.51)"
+      halcyon-badge-ink: "#ffffff"
+      halcyon-warn: "#e0892a"
+      halcyon-warn-text: "#7a4800"
+    dark:
+      # GlassHome-Formel dunkel (.glass in .dark): graphitgraues Glas, dunkler 1-px-Rand,
+      # zarte Lichtkanten (auf wg-host-rim-Stärke angehoben), schräger Schatten außen.
+      halcyon-bg: "#1c1f23"
+      halcyon-bg-2: "#15171a"
+      halcyon-surface: "rgba(62, 66, 72, 0.46)"
+      halcyon-surface-2: "rgba(255, 255, 255, 0.06)"
+      halcyon-surface-3: "rgba(255, 255, 255, 0.11)"
+      halcyon-card-shadow: "-7.66px 6.43px 30px -16px rgba(0, 0, 0, 0.75), inset -0.77px 0.64px 0 rgba(255, 255, 255, 0.16), inset -0.25px 2.8px 5px -3px rgba(255, 255, 255, 0.14), inset 0.25px -2.8px 4px -2px rgba(0, 0, 0, 0.18), inset 0.77px -0.64px 0 rgba(255, 255, 255, 0.10), inset 0 0 0 1px rgba(255, 255, 255, 0.05), inset 0 28px 36px -16px rgba(255, 255, 255, 0.10)"
+      halcyon-tile-shadow: "inset -0.77px 0.64px 0 rgba(255, 255, 255, 0.11), inset -0.25px 2.4px 4px -2px rgba(255, 255, 255, 0.10), inset 0.77px -0.64px 0 rgba(255, 255, 255, 0.11), inset 0 0 0 1px rgba(255, 255, 255, 0.05), inset 0 18px 24px -14px rgba(255, 255, 255, 0.09)"
+      coasting24-button-shadow: "inset -0.77px 0.64px 0 rgba(255, 255, 255, 0.11), inset -0.25px 2.4px 4px -2px rgba(255, 255, 255, 0.10), inset 0.77px -0.64px 0 rgba(255, 255, 255, 0.11), inset 0 0 0 1px rgba(255, 255, 255, 0.05), inset 0 18px 24px -14px rgba(255, 255, 255, 0.09)"
+      card-background-color: "rgba(62, 66, 72, 0.46)"
+      ha-card-background: "radial-gradient(120% 120% at 64% 1.5%, rgba(255, 255, 255, 0.04), transparent 58%), linear-gradient(rgba(62, 66, 72, 0.46), rgba(62, 66, 72, 0.46))"
+      ha-card-border-color: "rgba(20, 22, 25, 0.6)"
+      ha-card-border-width: "1px"
+      halcyon-blur: "0.55"
+      halcyon-text: "#eef1f4"
+      halcyon-text-2: "#cdd3d9"
+      halcyon-muted: "#a3abb3"
+      halcyon-accent: "#2fb3c6"
+      halcyon-accent-text: "#8fe2eb"
+      # Hintergrund: neutrales Graphit, Mitte heller, Ränder dunkler
+      halcyon-purple: "#2a2e34"
+      halcyon-cyan: "#3a3f45"
+      halcyon-orange: "#25282c"
+      halcyon-teal: "#2c3034"
+      halcyon-on: "rgba(82, 203, 217, 0.30)"
+      halcyon-on-ink: "#8fe2eb"
+      halcyon-on-shadow: "inset -0.77px 0.64px 0 rgba(255, 255, 255, 0.22), inset 0.77px -0.64px 0 rgba(255, 255, 255, 0.22), inset 0 0 0 1px rgba(82, 203, 217, 0.45), inset 0 18px 24px -14px rgba(255, 255, 255, 0.12), 0 0 20px -4px rgba(82, 203, 217, 0.40)"
+      halcyon-nav-on: "rgba(82, 203, 217, 0.30)"
+      halcyon-nav-on-ink: "#8fe2eb"
+      halcyon-nav-on-shadow: "inset -0.77px 0.64px 0 rgba(255, 255, 255, 0.22), inset 0.77px -0.64px 0 rgba(255, 255, 255, 0.22), inset 0 0 0 1px rgba(82, 203, 217, 0.45), inset 0 18px 24px -14px rgba(255, 255, 255, 0.12)"
+      halcyon-warn: "#f0a93a"
+      halcyon-warn-text: "#f6c46e"
