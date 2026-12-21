@@ -12,6 +12,10 @@ function c24Snow(el) {
   return v.trim().replace(/^["']|["']$/g, "") === "on";
 }
 // pro Karte: eine Ansicht kann ein eigenes Theme haben (theme: in der Ansicht)
+function c24WxIcons(el) {
+  const v = el && el.isConnected ? getComputedStyle(el).getPropertyValue("--coasting24-wxicons") : c24Var("--coasting24-wxicons");
+  return v.trim().replace(/^["']|["']$/g, "") === "on";
+}
 function c24On(el) {
   // noch nicht eingehängt: das Theme der Seite gilt (vermeidet kurzes Aufblitzen)
   const v = el && el.isConnected ? getComputedStyle(el).getPropertyValue("--coasting24") : c24Var("--coasting24");
@@ -23,7 +27,7 @@ function c24Apply() {
   style.textContent = page ? "home-assistant { --lovelace-background: var(--coasting-page-bg) !important; }" : "";
   for (const s of c24Styles) {
     if (!s.isConnected) { c24Styles.delete(s); continue; }
-    s.textContent = c24On(s.__host) && (!s.__snow || c24Snow(s.__host)) ? s.__css : "";
+    s.textContent = c24On(s.__host) && (!s.__gate || s.__gate(s.__host)) ? s.__css : "";
   }
 }
 const style = document.createElement("style");
@@ -124,14 +128,68 @@ function c24PatchSnow(el, tries = 0) {
     const t = c24On(el) && c24Snow(el) ? C24_SNOW_CSS : "";
     if (had) { if (had.textContent !== t) had.textContent = t; return; }
     const s = document.createElement("style");
-    s.id = "c24-snow"; s.__css = C24_SNOW_CSS; s.__host = el; s.__snow = true;
+    s.id = "c24-snow"; s.__css = C24_SNOW_CSS; s.__host = el; s.__gate = c24Snow;
     c24Styles.add(s);
     s.textContent = t;
     root.appendChild(s);
   };
   ensure();
+  const ensureIcons = () => {
+    const had = root.getElementById("c24-wxicons");
+    const t = c24On(el) && c24WxIcons(el) ? C24_WXICON_CSS : "";
+    if (had) { if (had.textContent !== t) had.textContent = t; return; }
+    const s = document.createElement("style");
+    s.id = "c24-wxicons"; s.__css = C24_WXICON_CSS; s.__host = el; s.__gate = c24WxIcons;
+    c24Styles.add(s);
+    s.textContent = t;
+    root.appendChild(s);
+  };
+  ensureIcons();
+  if (!root.__c24icons) { root.__c24icons = true; new MutationObserver(ensureIcons).observe(root, { childList: true }); }
   if (!root.__c24snow) { root.__c24snow = true; new MutationObserver(ensure).observe(root, { childList: true }); }
 }
+// Wettersymbole: der eigens gezeichnete Satz aus dem HaCasa-Fork (src/wx-hero.js, "Alternativ"),
+// statt der MDI-Symbole (Theme-Schalter coasting24-wxicons: "on").
+const C24H_at = (x, y, s, body) => `<g transform="translate(${x} ${y}) scale(${s})">${body}</g>`;
+const C24H_cloud = (x, y, s = 1) => C24H_at(x, y, s, '<path fill="url(#c)" d="M17 36A12 12 0 1 1 28.5 18.5 9.3 9.3 0 1 1 33 36z"/>');
+const C24H_sun = (x, y, r) => `<circle cx="${x}" cy="${y}" r="${r}" fill="url(#s)"/>`;
+const C24H_moon = (x, y, s) => C24H_at(x, y, s, '<path fill="url(#m)" d="M27.5 7.5A17 17 0 1 0 41 29.2 14.2 14.2 0 0 1 27.5 7.5z"/>');
+const C24H_drops = (...l) => `<path fill="#4aa8fa" d="${l.map(([x, y]) => `M${x} ${y}c2.1 2.9 3.7 5 3.7 7.2a3.7 3.7 0 0 1-7.4 0c0-2.2 1.6-4.3 3.7-7.2z`).join("")}"/>`;   // x, y: the tip
+const C24H_flake = (x, y, r) => `<path d="${[90, 30, 150].map(a => { const c = Math.cos(a * Math.PI / 180) * r, s = Math.sin(a * Math.PI / 180) * r; return `M${(x - c).toFixed(1)} ${(y - s).toFixed(1)}l${(2 * c).toFixed(1)} ${(2 * s).toFixed(1)}`; }).join("")}" stroke="#4aa8fa" stroke-width="2.6" stroke-linecap="round"/>`;
+const C24H_ball = (x, y) => `<circle cx="${x}" cy="${y}" r="3" fill="#4aa8fa"/>`;
+const C24H_bolt = (x, y, s) => C24H_at(x, y, s, '<path d="M5 0h8L9.8 7H15L4 21l2.2-10H1z" fill="url(#s)" stroke="url(#s)" stroke-width="2.4" stroke-linejoin="round"/>');
+const C24H_line = (d, c) => `<path d="${d}" stroke="${c}" stroke-width="3.8" stroke-linecap="round"/>`;
+const C24H_UP = C24H_cloud(1, -8);   // a cloud with something falling out of it
+const C24H_ART = {
+  sunny: () => C24H_sun(24, 24.5, 15),
+  "clear-night": () => C24H_moon(-1, 0, 1),
+  partlycloudy: () => C24H_sun(31.5, 17.5, 11.5) + C24H_cloud(-2.5, 7.5, .95),
+  "partlycloudy-night": () => C24H_moon(13, 1, .78) + C24H_cloud(-2.5, 7.5, .95),
+  cloudy: () => C24H_cloud(-1.5, -1.5, 1.08),
+  fog: () => C24H_UP + C24H_line("M10 35.5h28M16 43h16", "#a9b9d6"),
+  rainy: () => C24H_UP + C24H_drops([18.5, 32.5], [29.5, 32.5]),
+  pouring: () => C24H_UP + C24H_drops([13.5, 31.5], [24, 35], [34.5, 31.5]),
+  lightning: () => C24H_UP + C24H_bolt(16, 23, 1),
+  "lightning-rainy": () => C24H_UP + C24H_drops([35, 32.5]) + C24H_bolt(13.5, 23, 1),
+  snowy: () => C24H_UP + C24H_flake(24, 38.5, 5.4),
+  "snowy-rainy": () => C24H_UP + C24H_drops([16.5, 32.5]) + C24H_flake(31, 38.4, 5),
+  hail: () => C24H_UP + C24H_ball(18, 37.5) + C24H_ball(30, 37.5),
+  windy: () => C24H_line("M6 20h23a6 6 0 1 0-5.4-8.6", "url(#w)") + C24H_line("M6 30h30a6 6 0 1 1-5.4 8.6", "url(#w)"),
+  "windy-variant": () => C24H_UP + C24H_line("M8 36h24a3.8 3.8 0 1 1-3.4 5.5", "url(#w)"),
+};
+const C24H_grad = (id, y1, y2, a, b) => `<linearGradient id="${id}" x1="0" y1="${y1}" x2="0" y2="${y2}" gradientUnits="userSpaceOnUse"><stop stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient>`;
+const C24H_box = (id, a, b) => `<linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient>`;
+// cloud, sun and bolt, moon, wind
+const C24H_DEFS = { c: C24H_grad("c", 12, 36, "#f4f7fc", "#cfd9ec"), s: C24H_box("s", "#ffd957", "#ffb02e"), m: C24H_box("m", "#dbe7ff", "#9db8f0"), w: C24H_grad("w", 8, 44, "#a9c3ec", "#7f9fd6") };
+function c24HeroIcon(k) {
+  const b = (C24H_ART[k] || C24H_ART.cloudy)();
+  return "data:image/svg+xml," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" fill="none" viewBox="1.5 2 45 45"><defs>${Object.keys(C24H_DEFS).filter((id) => b.includes(`url(#${id})`)).map((id) => C24H_DEFS[id]).join("")}</defs>${b}</svg>`);
+}
+const C24_WX_ICONS = { "weather-sunny": "sunny", "weather-night": "clear-night", "weather-cloudy": "cloudy", "weather-fog": "fog", "weather-hail": "hail",
+  "weather-lightning": "lightning", "weather-lightning-rainy": "lightning-rainy", "weather-partly-cloudy": "partlycloudy",
+  "weather-night-partly-cloudy": "partlycloudy-night", "weather-pouring": "pouring", "weather-rainy": "rainy", "weather-snowy": "snowy",
+  "weather-snowy-rainy": "snowy-rainy", "weather-windy": "windy", "weather-windy-variant": "windy-variant" };
+const C24_WXICON_CSS = Object.entries(C24_WX_ICONS).map(([k, f]) => `ha-icon[icon="mdi:${k}"] { color: transparent !important; background: url("${c24HeroIcon(f)}") center / contain no-repeat; filter: none !important; }`).join("\n");
 const C24_IS_CARD = (t) => /^halcyon-[a-z-]+-card$/.test(t);
 function scanSnow(root) {
   root.querySelectorAll("*").forEach((e) => {

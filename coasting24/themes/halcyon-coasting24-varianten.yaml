@@ -5,6 +5,7 @@ Halcyon Sage Coasting24:
   coasting24: "on"
   coasting24-snow: "off"
   coasting24-wxband: "on"
+  coasting24-wxicons: "on"
   halcyon-extends: Glass
   halcyon-font: '"Figtree", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif'
   halcyon-font-display: '"Figtree", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif'
@@ -88,6 +89,7 @@ Halcyon Lavender Coasting24:
   coasting24: "on"
   coasting24-snow: "off"
   coasting24-wxband: "on"
+  coasting24-wxicons: "on"
   halcyon-extends: Glass
   halcyon-font: '"Figtree", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif'
   halcyon-font-display: '"Figtree", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif'
@@ -171,6 +173,7 @@ Halcyon Amber Coasting24:
   coasting24: "on"
   coasting24-snow: "off"
   coasting24-wxband: "on"
+  coasting24-wxicons: "on"
   halcyon-extends: Glass
   halcyon-font: '"Figtree", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif'
   halcyon-font-display: '"Figtree", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif'
@@ -254,6 +257,7 @@ Halcyon Blue Coasting24:
   coasting24: "on"
   coasting24-snow: "off"
   coasting24-wxband: "on"
+  coasting24-wxicons: "on"
   halcyon-extends: Glass
   halcyon-font: '"Figtree", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif'
   halcyon-font-display: '"Figtree", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif'
