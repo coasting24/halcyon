@@ -5,12 +5,15 @@ Eigene Ergänzungen zu Halcyon, getrennt vom Original-Code, damit der Fork sich 
 | Ordner | Inhalt |
 | --- | --- |
 | `translations/de.json` | Vollständige deutsche Übersetzung aller Kartentexte |
+| `integration/de.json` | Deutscher Einrichtungs- und Optionsdialog der Integration |
 | `themes/` | Glas-Themes im GlassHome-Stil: Teal, Sage, Lavender, Amber, Blue |
 | `www/halcyon-coasting-bg.js` | Modul für Seitenhintergrund, Karten-Glas, Theme-Menü und den Filter auf allen Raum-Tabs |
 
 ## Deutsche Übersetzung
 
 `translations/de.json` nach `<config>/halcyon/translations/de.json` kopieren und die Seite neu laden. Halcyon liest die Datei für alle, deren HA-Profil auf Deutsch steht.
+
+`integration/de.json` nach `<config>/custom_components/halcyon/translations/de.json` kopieren und Home Assistant neu starten. Achtung: Jedes Halcyon-Update ersetzt diesen Ordner und löscht die Datei, danach erneut kopieren.
 
 ## Themes
 
