@@ -80,9 +80,11 @@
   const A_box = (id, a, b) => `<linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient>`;
   // cloud, sun and bolt, moon, wind
   const A_DEFS = { c: A_grad("c", 12, 36, "#f4f7fc", "#cfd9ec"), s: A_box("s", "#ffd957", "#ffb02e"), m: A_box("m", "#dbe7ff", "#9db8f0"), w: A_grad("w", 8, 44, "#a9c3ec", "#7f9fd6") };
-  function drawnIcon(k) {
+  // on a brightened film white clouds would vanish: blue-grey ones, a deeper sun and wind
+  const A_DEFS_LIGHT = { ...A_DEFS, c: A_grad("c", 12, 36, "#c3d1e8", "#7f97bf"), s: A_box("s", "#ffc42e", "#f29100"), m: A_box("m", "#9db4e6", "#6683c4"), w: A_grad("w", 8, 44, "#7f9fd6", "#5876b0") };
+  function drawnIcon(k, defs = A_DEFS) {
     const b = (A_ART[k] || A_ART.cloudy)();
-    return "data:image/svg+xml," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" fill="none" viewBox="1.5 2 45 45"><defs>${Object.keys(A_DEFS).filter((id) => b.includes(`url(#${id})`)).map((id) => A_DEFS[id]).join("")}</defs>${b}</svg>`);
+    return "data:image/svg+xml," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" fill="none" viewBox="1.5 2 45 45"><defs>${Object.keys(A_DEFS).filter((id) => b.includes(`url(#${id})`)).map((id) => defs[id]).join("")}</defs>${b}</svg>`);
   }
   const ICONS = { "weather-sunny": "sunny", "weather-night": "clear-night", "weather-cloudy": "cloudy", "weather-fog": "fog", "weather-hail": "hail",
     "weather-lightning": "lightning", "weather-lightning-rainy": "lightning-rainy", "weather-partly-cloudy": "partlycloudy",
@@ -90,8 +92,13 @@
     "weather-snowy-rainy": "snowy-rainy", "weather-windy": "windy", "weather-windy-variant": "windy-variant" };
   const ICONS_CSS = Object.entries(ICONS).map(([k, f]) => `ha-icon[icon="mdi:${k}"] { color: transparent !important; background: url("${drawnIcon(f)}") center / contain no-repeat; filter: none !important; }`).join("\n");
 
+  const ICONS_LIGHT_CSS = Object.entries(ICONS).map(([k, f]) => `:host([tone="light"]) ha-icon[icon="mdi:${k}"] { background-image: url("${drawnIcon(f, A_DEFS_LIGHT)}") !important; }`).join("\n");
+
   const TEXT = "var(--halcyon-text, var(--primary-text-color))", PAGE = "var(--halcyon-bg, var(--primary-background-color))";
-  const GLOW = [2, 8, 18, 30].map((r) => `0 0 ${r}px color-mix(in srgb, ${PAGE} 88%, transparent)`).join(", ");
+  // tone: how the film is set for the words on it. light: brightened under dark words, dark: dimmed under light words,
+  // night: a night film on a light page stays dark, with white words
+  const VEIL = { light: "rgba(244,247,249,.6)", dark: "rgba(14,18,24,.55)", night: "rgba(14,18,24,.3)" };
+  const GLOW = [3, 10].map((r) => `0 0 ${r}px color-mix(in srgb, var(--c24-glow) 80%, transparent)`).join(", ");
   // band: while the film runs behind the dashboard, the card is only its words and icons, in the page's colours
   const WEATHER_CSS = EDGE + `
     .bg, .wrap > video { opacity:.72; }
@@ -99,9 +106,11 @@
       backdrop-filter:blur(calc(18px * var(--halcyon-blur, 1))) saturate(1.6); -webkit-backdrop-filter:blur(calc(18px * var(--halcyon-blur, 1))) saturate(1.6); }
     :host([band]) .bg, :host([band]) ha-card::after { display:none !important; }
     :host([band]) ha-card { background:transparent !important; border:none !important; box-shadow:none !important; backdrop-filter:none !important; -webkit-backdrop-filter:none !important; }
-    :host([band]) .wrap { color:${TEXT}; }
-    :host([band]) .wrap .muted, :host([band]) .days small { color:color-mix(in srgb, ${TEXT} 72%, var(--halcyon-muted, #999)); }
-    :host([band]) .days.glass { background:none; border:none; box-shadow:none; backdrop-filter:none; -webkit-backdrop-filter:none; }
+    :host([band]) { --c24-text:${TEXT}; --c24-glow:${PAGE}; }
+    :host([band][tone="night"]) { --c24-text:#fff; --c24-glow:#0e1218; }
+    :host([band]) .wrap { color:var(--c24-text); }
+    :host([band]) .wrap .muted, :host([band]) .days small { color:color-mix(in srgb, var(--c24-text) 88%, #888); font-weight:calc(550 + var(--halcyon-weight-shift, 0)); }
+    :host([band]) .days.glass { color:var(--c24-text); background:none; border:none; box-shadow:none; backdrop-filter:none; -webkit-backdrop-filter:none; }
     :host([band]) .wrap > div:not(.bg), :host([band]) .wrap > div:not(.bg) * { text-shadow:${GLOW}; }
     :host([band]) .wrap ha-icon[icon] { filter:drop-shadow(0 1px 2px rgba(0,0,0,.28)) drop-shadow(0 2px 8px rgba(0,0,0,.22)) !important; }
     /* with the next five days: everything fits a card of four rows */
@@ -143,13 +152,15 @@
       let band = this._bandEl;
       if (!band) {
         band = this._bandEl = document.createElement("div"); band.className = "coasting24-band"; band.setAttribute("aria-hidden", "true");
-        band.style.cssText = `position:absolute; inset:0 0 auto 0; aspect-ratio:16/9; z-index:0; pointer-events:none; overflow:hidden; opacity:.85; background:center/cover no-repeat; -webkit-mask-image:${MASK}; mask-image:${MASK}; -webkit-mask-composite:source-in; mask-composite:intersect;`;
+        band.style.cssText = `position:absolute; inset:0 0 auto 0; aspect-ratio:16/9; z-index:0; pointer-events:none; overflow:hidden; opacity:.85; background:center/cover no-repeat; -webkit-mask-image:${MASK}; mask-image:${MASK}; -webkit-mask-composite:source-in; mask-composite:intersect; -webkit-mask-repeat:no-repeat; mask-repeat:no-repeat;`;
+        const veil = document.createElement("div"); veil.className = "veil"; veil.style.cssText = "position:absolute; inset:0; transition:background .6s;"; band.append(veil);
+        this._size = new ResizeObserver(() => this._tone()); this._size.observe(band); this._size.observe(this);
       }
       if (band.parentNode !== at.box) at.box.prepend(band);
       at.box.__c24Weather = this; this._at = at;
       Object.assign(at.view.style, { position: "relative", zIndex: "1" });
       band.style.backgroundImage = bg.style.backgroundImage;
-      let v = band.firstChild;
+      let v = band.querySelector("video");
       if (still.matches) v?.remove();
       else {
         if (!v || v.dataset.src !== bg.dataset.clip) {
@@ -157,11 +168,22 @@
           v.muted = v.loop = v.autoplay = v.playsInline = v.disablePictureInPicture = true;
           for (const a of ["muted", "playsinline", "disableremoteplayback"]) v.setAttribute(a, "");
           v.style.cssText = "position:absolute; inset:0; width:100%; height:100%; object-fit:cover;";
-          v.dataset.src = v.src = bg.dataset.clip; band.append(v);
+          v.dataset.src = v.src = bg.dataset.clip; band.prepend(v);
         }
         if (v.paused) v.play().catch(() => {});
       }
-      this.toggleAttribute("band", true);
+      this.toggleAttribute("band", true); this._tone();
+    }
+    _tone() {
+      const band = this._bandEl; if (!band) return;
+      let tone = this._h?.themes?.darkMode ? "dark" : "light";
+      // white words need the dark film behind all of the card: further down the film fades into the light page
+      if (tone === "light" && /night/.test(this.shadowRoot.querySelector(".bg[data-clip]")?.dataset.clip || "")) {
+        const b = band.getBoundingClientRect(), c = this.getBoundingClientRect();
+        if (b.height && c.height && c.bottom - b.top <= b.height * .5) tone = "night";
+      }
+      if (this.getAttribute("tone") !== tone) this.setAttribute("tone", tone);
+      band.querySelector(".veil").style.background = VEIL[tone];
     }
     // the dashboard page this card is on, or null in a pop-up, a preview or another kind of page
     _page() {
@@ -169,7 +191,7 @@
       return null;
     }
     _unband() {
-      this.toggleAttribute("band", false);
+      this.toggleAttribute("band", false); this.removeAttribute("tone"); this._size?.disconnect(); this._size = null;
       const at = this._at; if (!at) return;
       this._at = null; this._bandEl?.remove(); this._bandEl = null;
       if (at.box.__c24Weather === this) at.box.__c24Weather = null;
@@ -184,7 +206,7 @@
       if (card?._c && !card._c.css?.includes(POPUP_CSS)) card.setConfig({ ...card._c, css: (card._c.css || "") + POPUP_CSS });
     }
   }
-  Coasting24Weather.css = Weather.css + WEATHER_CSS + ICONS_CSS;
+  Coasting24Weather.css = Weather.css + WEATHER_CSS + ICONS_CSS + "\n" + ICONS_LIGHT_CSS;
 
   window.customCards = window.customCards || [];
   for (const [tag, cls, name, description] of [
