@@ -1,23 +1,19 @@
-# Farbvarianten von "Halcyon Teal": alles gleich, nur die Akzentfarbe ist getauscht.
+# Farbvarianten von "Halcyon Teal". Sage, Lavender, Amber, Blue, Peach: nur die Akzentfarbe ist getauscht. Aqua Splash, Cloud Dancer, Peach Fuzz: eigene Pantone-Palette.
 # Erzeugt aus halcyon-coasting.yaml; nach Änderungen am Original neu erzeugen.
 
 Halcyon Sage:
   halcyon-author: Coasting24
-  coasting24: "on"
-  coasting24-wxband: "on"
-  coasting24-wxicons: "on"
   halcyon-extends: Glass
-  # Für die vorgeschlagenen Theme-Variablen (Branch feat/theme-tokens). Halcyon 1.15.0 kennt sie noch nicht und übergeht sie
-  halcyon-media-blur: "0.35"
-  halcyon-media-shade: "rgba(0, 0, 0, 0.4)"
-  halcyon-button-shadow: "var(--halcyon-tile-shadow)"
-  halcyon-offline-line: "var(--ha-card-border-color)"
   # Begrüßung (und gezeichneter Himmel) in der Akzentfarbe, halb durchsichtig, ohne Sonne/Mond
   halcyon-sky-morning: "linear-gradient(165deg, color-mix(in srgb, color-mix(in srgb, var(--halcyon-accent) 38%, #ffffff) 50%, transparent) 0%, color-mix(in srgb, color-mix(in srgb, var(--halcyon-accent) 68%, #ffffff) 50%, transparent) 50%, color-mix(in srgb, color-mix(in srgb, var(--halcyon-accent) 92%, #ffffff) 50%, transparent) 100%)"
   halcyon-sky-day: "linear-gradient(165deg, color-mix(in srgb, color-mix(in srgb, var(--halcyon-accent) 38%, #ffffff) 50%, transparent) 0%, color-mix(in srgb, color-mix(in srgb, var(--halcyon-accent) 68%, #ffffff) 50%, transparent) 50%, color-mix(in srgb, color-mix(in srgb, var(--halcyon-accent) 92%, #ffffff) 50%, transparent) 100%)"
   halcyon-sky-evening: "linear-gradient(165deg, color-mix(in srgb, color-mix(in srgb, var(--halcyon-accent) 38%, #ffffff) 50%, transparent) 0%, color-mix(in srgb, color-mix(in srgb, var(--halcyon-accent) 68%, #ffffff) 50%, transparent) 50%, color-mix(in srgb, color-mix(in srgb, var(--halcyon-accent) 92%, #ffffff) 50%, transparent) 100%)"
   halcyon-sky-night: "linear-gradient(165deg, color-mix(in srgb, color-mix(in srgb, var(--halcyon-accent) 38%, #ffffff) 50%, transparent) 0%, color-mix(in srgb, color-mix(in srgb, var(--halcyon-accent) 68%, #ffffff) 50%, transparent) 50%, color-mix(in srgb, color-mix(in srgb, var(--halcyon-accent) 92%, #ffffff) 50%, transparent) 100%)"
   halcyon-sky-orb: "none"
+  # Player: Cover dezenter, Abdunklung leichter. Offline-Geräte mit dem Rand der Karten
+  halcyon-media-blur: "0.35"
+  halcyon-media-shade: "rgba(0, 0, 0, 0.38)"
+  halcyon-offline-line: "var(--ha-card-border-color)"
   # Vorhersage ohne eigene Box
   halcyon-sky-panel: "transparent"
   halcyon-sky-line: "transparent"
@@ -28,10 +24,8 @@ Halcyon Sage:
   halcyon-blur: "2.2"
   modes:
     light:
-      # Seitenbild wie GlassHome (Bild + Vignette), gesetzt über /local/halcyon-coasting-bg.js
-      coasting-page: "on"
-      coasting-page-bg: "radial-gradient(75% 70% at 50% 45%, rgba(0,0,0,0) 40%, rgba(0,0,0,0.59) 100%), url('/local/halcyon-bg-sage.webp') center / cover no-repeat"
-      halcyon-page: "var(--coasting-page-bg)"
+      # Seitenbild wie GlassHome (Bild + Vignette)
+      halcyon-page: "radial-gradient(75% 70% at 50% 45%, rgba(0,0,0,0) 40%, rgba(0,0,0,0.59) 100%), url('/local/halcyon-bg-sage.webp') center / cover no-repeat"
       # GlassHome-Formel (.glass): 1-px-Rand, je eine feine Lichtkante
       # an Licht- und Gegenseite, weicher Schein oben innen, leichter Schatten unten innen,
       # Glanz oben rechts, schräger Schatten außen nach links unten, Blur ~23 px.
@@ -42,7 +36,7 @@ Halcyon Sage:
       halcyon-surface-3: "rgba(255, 255, 255, 0.60)"
       halcyon-card-shadow: "-7.66px 6.43px 30px -16px rgba(0,0,0,0.52), inset -0.77px 0.64px 0 rgba(255,255,255,0.325), inset -0.25px 2.8px 5px -3px rgba(255,255,255,0.0975), inset 0.25px -2.8px 4px -2px rgba(0,0,0,0.0234), inset 0.77px -0.64px 0 rgba(255,255,255,0.325), inset 0 28px 36px -16px rgba(255,255,255,0.51)"
       halcyon-tile-shadow: "inset -0.766px 0.6428px 0 rgba(255, 255, 255, 0.325), inset -0.2464px 2.8176px 5px -3px rgba(255, 255, 255, 0.0975), inset 0.2464px -2.8176px 4px -2px rgba(0, 0, 0, 0.0234), inset 0.766px -0.6428px 0 rgba(255, 255, 255, 0.325), inset 0 0 0 1px rgba(219, 219, 219, 0.6), inset 0 28px 36px -16px rgba(255, 255, 255, 0.51)"
-      coasting24-button-shadow: "inset -0.766px 0.6428px 0 rgba(255, 255, 255, 0.325), inset -0.2464px 2.8176px 5px -3px rgba(255, 255, 255, 0.0975), inset 0.2464px -2.8176px 4px -2px rgba(0, 0, 0, 0.0234), inset 0.766px -0.6428px 0 rgba(255, 255, 255, 0.325), inset 0 0 0 1px rgba(219, 219, 219, 0.6), inset 0 28px 36px -16px rgba(255, 255, 255, 0.51)"
+      halcyon-button-shadow: "inset -0.766px 0.6428px 0 rgba(255, 255, 255, 0.325), inset -0.2464px 2.8176px 5px -3px rgba(255, 255, 255, 0.0975), inset 0.2464px -2.8176px 4px -2px rgba(0, 0, 0, 0.0234), inset 0.766px -0.6428px 0 rgba(255, 255, 255, 0.325), inset 0 0 0 1px rgba(219, 219, 219, 0.6), inset 0 28px 36px -16px rgba(255, 255, 255, 0.51)"
       card-background-color: "rgba(232, 234, 237, 0.55)"
       ha-card-background: "radial-gradient(120% 120% at 64% 1.5%, rgba(255, 255, 255, 0.10), transparent 58%), linear-gradient(rgba(232, 234, 237, 0.55), rgba(232, 234, 237, 0.55))"
       ha-card-border-color: "rgba(219, 219, 219, 0.6)"
@@ -52,10 +46,10 @@ Halcyon Sage:
       halcyon-text-2: "#3a4148"
       halcyon-accent: "#4a8060"
       halcyon-accent-text: "#35614a"
-      halcyon-purple: "#f4f4f4"
-      halcyon-cyan: "#f4f4f4"
-      halcyon-orange: "#f4f4f4"
-      halcyon-teal: "#f4f4f4"
+      halcyon-purple: "#7d58c9"
+      halcyon-cyan: "#0b87a6"
+      halcyon-orange: "#c2621a"
+      halcyon-teal: "#0f8478"
       halcyon-on: "rgba(74, 128, 96, 0.26)"
       halcyon-on-ink: "#1f3d2c"
       halcyon-on-shadow: "inset -0.766px 0.6428px 0 rgba(255, 255, 255, 0.325), inset -0.2464px 2.8176px 5px -3px rgba(255, 255, 255, 0.0975), inset 0.2464px -2.8176px 4px -2px rgba(0, 0, 0, 0.0234), inset 0.766px -0.6428px 0 rgba(255, 255, 255, 0.325), inset 0 0 0 1px rgba(219, 219, 219, 0.6), inset 0 28px 36px -16px rgba(255, 255, 255, 0.51)"
@@ -65,7 +59,18 @@ Halcyon Sage:
       halcyon-badge-ink: "#ffffff"
       halcyon-warn: "#e0892a"
       halcyon-warn-text: "#7a4800"
+      # Diagramme und Wetter-Popup: kräftigere Töne, die auf hellem Glas lesbar sind
+      halcyon-chart-green: "#3f7b4e"
+      halcyon-chart-orange: "#a4502e"
+      halcyon-chart-red: "#a84950"
+      halcyon-chart-cyan: "#237599"
+      halcyon-chart-yellow: "#886604"
+      halcyon-chart-purple: "#795d98"
+      halcyon-chart-teal: "#1d7c6c"
+      halcyon-chart-blue: "var(--halcyon-accent)"
     dark:
+      # Seitenverlauf mit den bisherigen Grautönen, damit die echten Farben unten ihn nicht färben
+      halcyon-page: "radial-gradient(70% 60% at 4% 6%, color-mix(in srgb, var(--halcyon-accent) 60%, transparent) 0%, color-mix(in srgb, var(--halcyon-accent) 30%, transparent) 45%, transparent 100%), radial-gradient(60% 60% at 98% 10%, color-mix(in srgb, #2a2e34 55%, transparent) 0%, color-mix(in srgb, #2a2e34 27%, transparent) 45%, transparent 100%), radial-gradient(65% 55% at 45% 55%, color-mix(in srgb, #3a3f45 35%, transparent) 0%, color-mix(in srgb, #3a3f45 17%, transparent) 45%, transparent 100%), radial-gradient(70% 65% at 96% 92%, color-mix(in srgb, #25282c 42%, transparent) 0%, color-mix(in srgb, #25282c 21%, transparent) 45%, transparent 100%), radial-gradient(70% 65% at 6% 98%, color-mix(in srgb, #2c3034 50%, transparent) 0%, color-mix(in srgb, #2c3034 25%, transparent) 45%, transparent 100%), linear-gradient(160deg, color-mix(in srgb, var(--halcyon-accent) 16%, var(--halcyon-bg)), var(--halcyon-bg) 55%, color-mix(in srgb, #2c3034 14%, var(--halcyon-bg)))"
       # GlassHome-Formel dunkel (.glass in .dark): graphitgraues Glas, dunkler 1-px-Rand,
       # zarte Lichtkanten (auf wg-host-rim-Stärke angehoben), schräger Schatten außen.
       halcyon-bg: "#1c1f23"
@@ -75,7 +80,7 @@ Halcyon Sage:
       halcyon-surface-3: "rgba(255, 255, 255, 0.11)"
       halcyon-card-shadow: "-7.66px 6.43px 30px -16px rgba(0, 0, 0, 0.75), inset -0.77px 0.64px 0 rgba(255, 255, 255, 0.16), inset -0.25px 2.8px 5px -3px rgba(255, 255, 255, 0.14), inset 0.25px -2.8px 4px -2px rgba(0, 0, 0, 0.18), inset 0.77px -0.64px 0 rgba(255, 255, 255, 0.10), inset 0 0 0 1px rgba(255, 255, 255, 0.05), inset 0 28px 36px -16px rgba(255, 255, 255, 0.10)"
       halcyon-tile-shadow: "inset -0.77px 0.64px 0 rgba(255, 255, 255, 0.11), inset -0.25px 2.4px 4px -2px rgba(255, 255, 255, 0.10), inset 0.77px -0.64px 0 rgba(255, 255, 255, 0.11), inset 0 0 0 1px rgba(255, 255, 255, 0.05), inset 0 18px 24px -14px rgba(255, 255, 255, 0.09)"
-      coasting24-button-shadow: "inset -0.77px 0.64px 0 rgba(255, 255, 255, 0.11), inset -0.25px 2.4px 4px -2px rgba(255, 255, 255, 0.10), inset 0.77px -0.64px 0 rgba(255, 255, 255, 0.11), inset 0 0 0 1px rgba(255, 255, 255, 0.05), inset 0 18px 24px -14px rgba(255, 255, 255, 0.09)"
+      halcyon-button-shadow: "inset -0.77px 0.64px 0 rgba(255, 255, 255, 0.11), inset -0.25px 2.4px 4px -2px rgba(255, 255, 255, 0.10), inset 0.77px -0.64px 0 rgba(255, 255, 255, 0.11), inset 0 0 0 1px rgba(255, 255, 255, 0.05), inset 0 18px 24px -14px rgba(255, 255, 255, 0.09)"
       card-background-color: "rgba(62, 66, 72, 0.46)"
       ha-card-background: "radial-gradient(120% 120% at 64% 1.5%, rgba(255, 255, 255, 0.04), transparent 58%), linear-gradient(rgba(62, 66, 72, 0.46), rgba(62, 66, 72, 0.46))"
       ha-card-border-color: "rgba(20, 22, 25, 0.6)"
@@ -87,10 +92,10 @@ Halcyon Sage:
       halcyon-accent: "#6fc08e"
       halcyon-accent-text: "#b2e6c4"
       # Hintergrund: neutrales Graphit, Mitte heller, Ränder dunkler
-      halcyon-purple: "#2a2e34"
-      halcyon-cyan: "#3a3f45"
-      halcyon-orange: "#25282c"
-      halcyon-teal: "#2c3034"
+      halcyon-purple: "#b79cff"
+      halcyon-cyan: "#5ccbe8"
+      halcyon-orange: "#ffa45c"
+      halcyon-teal: "#4fd0be"
       halcyon-on: "rgba(127, 211, 159, 0.30)"
       halcyon-on-ink: "#b2e6c4"
       halcyon-on-shadow: "inset -0.77px 0.64px 0 rgba(255, 255, 255, 0.22), inset 0.77px -0.64px 0 rgba(255, 255, 255, 0.22), inset 0 0 0 1px rgba(127, 211, 159, 0.45), inset 0 18px 24px -14px rgba(255, 255, 255, 0.12), 0 0 20px -4px rgba(127, 211, 159, 0.40)"
@@ -102,21 +107,17 @@ Halcyon Sage:
 
 Halcyon Lavender:
   halcyon-author: Coasting24
-  coasting24: "on"
-  coasting24-wxband: "on"
-  coasting24-wxicons: "on"
   halcyon-extends: Glass
-  # Für die vorgeschlagenen Theme-Variablen (Branch feat/theme-tokens). Halcyon 1.15.0 kennt sie noch nicht und übergeht sie
-  halcyon-media-blur: "0.35"
-  halcyon-media-shade: "rgba(0, 0, 0, 0.4)"
-  halcyon-button-shadow: "var(--halcyon-tile-shadow)"
-  halcyon-offline-line: "var(--ha-card-border-color)"
   # Begrüßung (und gezeichneter Himmel) in der Akzentfarbe, halb durchsichtig, ohne Sonne/Mond
   halcyon-sky-morning: "linear-gradient(165deg, color-mix(in srgb, color-mix(in srgb, var(--halcyon-accent) 38%, #ffffff) 50%, transparent) 0%, color-mix(in srgb, color-mix(in srgb, var(--halcyon-accent) 68%, #ffffff) 50%, transparent) 50%, color-mix(in srgb, color-mix(in srgb, var(--halcyon-accent) 92%, #ffffff) 50%, transparent) 100%)"
   halcyon-sky-day: "linear-gradient(165deg, color-mix(in srgb, color-mix(in srgb, var(--halcyon-accent) 38%, #ffffff) 50%, transparent) 0%, color-mix(in srgb, color-mix(in srgb, var(--halcyon-accent) 68%, #ffffff) 50%, transparent) 50%, color-mix(in srgb, color-mix(in srgb, var(--halcyon-accent) 92%, #ffffff) 50%, transparent) 100%)"
   halcyon-sky-evening: "linear-gradient(165deg, color-mix(in srgb, color-mix(in srgb, var(--halcyon-accent) 38%, #ffffff) 50%, transparent) 0%, color-mix(in srgb, color-mix(in srgb, var(--halcyon-accent) 68%, #ffffff) 50%, transparent) 50%, color-mix(in srgb, color-mix(in srgb, var(--halcyon-accent) 92%, #ffffff) 50%, transparent) 100%)"
   halcyon-sky-night: "linear-gradient(165deg, color-mix(in srgb, color-mix(in srgb, var(--halcyon-accent) 38%, #ffffff) 50%, transparent) 0%, color-mix(in srgb, color-mix(in srgb, var(--halcyon-accent) 68%, #ffffff) 50%, transparent) 50%, color-mix(in srgb, color-mix(in srgb, var(--halcyon-accent) 92%, #ffffff) 50%, transparent) 100%)"
   halcyon-sky-orb: "none"
+  # Player: Cover dezenter, Abdunklung leichter. Offline-Geräte mit dem Rand der Karten
+  halcyon-media-blur: "0.35"
+  halcyon-media-shade: "rgba(0, 0, 0, 0.38)"
+  halcyon-offline-line: "var(--ha-card-border-color)"
   # Vorhersage ohne eigene Box
   halcyon-sky-panel: "transparent"
   halcyon-sky-line: "transparent"
@@ -127,10 +128,8 @@ Halcyon Lavender:
   halcyon-blur: "2.2"
   modes:
     light:
-      # Seitenbild wie GlassHome (Bild + Vignette), gesetzt über /local/halcyon-coasting-bg.js
-      coasting-page: "on"
-      coasting-page-bg: "radial-gradient(75% 70% at 50% 45%, rgba(0,0,0,0) 40%, rgba(0,0,0,0.59) 100%), url('/local/halcyon-bg-lavender.webp') center / cover no-repeat"
-      halcyon-page: "var(--coasting-page-bg)"
+      # Seitenbild wie GlassHome (Bild + Vignette)
+      halcyon-page: "radial-gradient(75% 70% at 50% 45%, rgba(0,0,0,0) 40%, rgba(0,0,0,0.59) 100%), url('/local/halcyon-bg-lavender.webp') center / cover no-repeat"
       # GlassHome-Formel (.glass): 1-px-Rand, je eine feine Lichtkante
       # an Licht- und Gegenseite, weicher Schein oben innen, leichter Schatten unten innen,
       # Glanz oben rechts, schräger Schatten außen nach links unten, Blur ~23 px.
@@ -141,7 +140,7 @@ Halcyon Lavender:
       halcyon-surface-3: "rgba(255, 255, 255, 0.60)"
       halcyon-card-shadow: "-7.66px 6.43px 30px -16px rgba(0,0,0,0.52), inset -0.77px 0.64px 0 rgba(255,255,255,0.325), inset -0.25px 2.8px 5px -3px rgba(255,255,255,0.0975), inset 0.25px -2.8px 4px -2px rgba(0,0,0,0.0234), inset 0.77px -0.64px 0 rgba(255,255,255,0.325), inset 0 28px 36px -16px rgba(255,255,255,0.51)"
       halcyon-tile-shadow: "inset -0.766px 0.6428px 0 rgba(255, 255, 255, 0.325), inset -0.2464px 2.8176px 5px -3px rgba(255, 255, 255, 0.0975), inset 0.2464px -2.8176px 4px -2px rgba(0, 0, 0, 0.0234), inset 0.766px -0.6428px 0 rgba(255, 255, 255, 0.325), inset 0 0 0 1px rgba(219, 219, 219, 0.6), inset 0 28px 36px -16px rgba(255, 255, 255, 0.51)"
-      coasting24-button-shadow: "inset -0.766px 0.6428px 0 rgba(255, 255, 255, 0.325), inset -0.2464px 2.8176px 5px -3px rgba(255, 255, 255, 0.0975), inset 0.2464px -2.8176px 4px -2px rgba(0, 0, 0, 0.0234), inset 0.766px -0.6428px 0 rgba(255, 255, 255, 0.325), inset 0 0 0 1px rgba(219, 219, 219, 0.6), inset 0 28px 36px -16px rgba(255, 255, 255, 0.51)"
+      halcyon-button-shadow: "inset -0.766px 0.6428px 0 rgba(255, 255, 255, 0.325), inset -0.2464px 2.8176px 5px -3px rgba(255, 255, 255, 0.0975), inset 0.2464px -2.8176px 4px -2px rgba(0, 0, 0, 0.0234), inset 0.766px -0.6428px 0 rgba(255, 255, 255, 0.325), inset 0 0 0 1px rgba(219, 219, 219, 0.6), inset 0 28px 36px -16px rgba(255, 255, 255, 0.51)"
       card-background-color: "rgba(232, 234, 237, 0.55)"
       ha-card-background: "radial-gradient(120% 120% at 64% 1.5%, rgba(255, 255, 255, 0.10), transparent 58%), linear-gradient(rgba(232, 234, 237, 0.55), rgba(232, 234, 237, 0.55))"
       ha-card-border-color: "rgba(219, 219, 219, 0.6)"
@@ -151,10 +150,10 @@ Halcyon Lavender:
       halcyon-text-2: "#3a4148"
       halcyon-accent: "#6e60be"
       halcyon-accent-text: "#54479b"
-      halcyon-purple: "#f4f4f4"
-      halcyon-cyan: "#f4f4f4"
-      halcyon-orange: "#f4f4f4"
-      halcyon-teal: "#f4f4f4"
+      halcyon-purple: "#7d58c9"
+      halcyon-cyan: "#0b87a6"
+      halcyon-orange: "#c2621a"
+      halcyon-teal: "#0f8478"
       halcyon-on: "rgba(110, 96, 190, 0.26)"
       halcyon-on-ink: "#2e2560"
       halcyon-on-shadow: "inset -0.766px 0.6428px 0 rgba(255, 255, 255, 0.325), inset -0.2464px 2.8176px 5px -3px rgba(255, 255, 255, 0.0975), inset 0.2464px -2.8176px 4px -2px rgba(0, 0, 0, 0.0234), inset 0.766px -0.6428px 0 rgba(255, 255, 255, 0.325), inset 0 0 0 1px rgba(219, 219, 219, 0.6), inset 0 28px 36px -16px rgba(255, 255, 255, 0.51)"
@@ -164,7 +163,18 @@ Halcyon Lavender:
       halcyon-badge-ink: "#ffffff"
       halcyon-warn: "#e0892a"
       halcyon-warn-text: "#7a4800"
+      # Diagramme und Wetter-Popup: kräftigere Töne, die auf hellem Glas lesbar sind
+      halcyon-chart-green: "#3f7b4e"
+      halcyon-chart-orange: "#a4502e"
+      halcyon-chart-red: "#a84950"
+      halcyon-chart-cyan: "#237599"
+      halcyon-chart-yellow: "#886604"
+      halcyon-chart-purple: "#795d98"
+      halcyon-chart-teal: "#1d7c6c"
+      halcyon-chart-blue: "var(--halcyon-accent)"
     dark:
+      # Seitenverlauf mit den bisherigen Grautönen, damit die echten Farben unten ihn nicht färben
+      halcyon-page: "radial-gradient(70% 60% at 4% 6%, color-mix(in srgb, var(--halcyon-accent) 60%, transparent) 0%, color-mix(in srgb, var(--halcyon-accent) 30%, transparent) 45%, transparent 100%), radial-gradient(60% 60% at 98% 10%, color-mix(in srgb, #2a2e34 55%, transparent) 0%, color-mix(in srgb, #2a2e34 27%, transparent) 45%, transparent 100%), radial-gradient(65% 55% at 45% 55%, color-mix(in srgb, #3a3f45 35%, transparent) 0%, color-mix(in srgb, #3a3f45 17%, transparent) 45%, transparent 100%), radial-gradient(70% 65% at 96% 92%, color-mix(in srgb, #25282c 42%, transparent) 0%, color-mix(in srgb, #25282c 21%, transparent) 45%, transparent 100%), radial-gradient(70% 65% at 6% 98%, color-mix(in srgb, #2c3034 50%, transparent) 0%, color-mix(in srgb, #2c3034 25%, transparent) 45%, transparent 100%), linear-gradient(160deg, color-mix(in srgb, var(--halcyon-accent) 16%, var(--halcyon-bg)), var(--halcyon-bg) 55%, color-mix(in srgb, #2c3034 14%, var(--halcyon-bg)))"
       # GlassHome-Formel dunkel (.glass in .dark): graphitgraues Glas, dunkler 1-px-Rand,
       # zarte Lichtkanten (auf wg-host-rim-Stärke angehoben), schräger Schatten außen.
       halcyon-bg: "#1c1f23"
@@ -174,7 +184,7 @@ Halcyon Lavender:
       halcyon-surface-3: "rgba(255, 255, 255, 0.11)"
       halcyon-card-shadow: "-7.66px 6.43px 30px -16px rgba(0, 0, 0, 0.75), inset -0.77px 0.64px 0 rgba(255, 255, 255, 0.16), inset -0.25px 2.8px 5px -3px rgba(255, 255, 255, 0.14), inset 0.25px -2.8px 4px -2px rgba(0, 0, 0, 0.18), inset 0.77px -0.64px 0 rgba(255, 255, 255, 0.10), inset 0 0 0 1px rgba(255, 255, 255, 0.05), inset 0 28px 36px -16px rgba(255, 255, 255, 0.10)"
       halcyon-tile-shadow: "inset -0.77px 0.64px 0 rgba(255, 255, 255, 0.11), inset -0.25px 2.4px 4px -2px rgba(255, 255, 255, 0.10), inset 0.77px -0.64px 0 rgba(255, 255, 255, 0.11), inset 0 0 0 1px rgba(255, 255, 255, 0.05), inset 0 18px 24px -14px rgba(255, 255, 255, 0.09)"
-      coasting24-button-shadow: "inset -0.77px 0.64px 0 rgba(255, 255, 255, 0.11), inset -0.25px 2.4px 4px -2px rgba(255, 255, 255, 0.10), inset 0.77px -0.64px 0 rgba(255, 255, 255, 0.11), inset 0 0 0 1px rgba(255, 255, 255, 0.05), inset 0 18px 24px -14px rgba(255, 255, 255, 0.09)"
+      halcyon-button-shadow: "inset -0.77px 0.64px 0 rgba(255, 255, 255, 0.11), inset -0.25px 2.4px 4px -2px rgba(255, 255, 255, 0.10), inset 0.77px -0.64px 0 rgba(255, 255, 255, 0.11), inset 0 0 0 1px rgba(255, 255, 255, 0.05), inset 0 18px 24px -14px rgba(255, 255, 255, 0.09)"
       card-background-color: "rgba(62, 66, 72, 0.46)"
       ha-card-background: "radial-gradient(120% 120% at 64% 1.5%, rgba(255, 255, 255, 0.04), transparent 58%), linear-gradient(rgba(62, 66, 72, 0.46), rgba(62, 66, 72, 0.46))"
       ha-card-border-color: "rgba(20, 22, 25, 0.6)"
@@ -186,10 +196,10 @@ Halcyon Lavender:
       halcyon-accent: "#9d90ec"
       halcyon-accent-text: "#d0c8fb"
       # Hintergrund: neutrales Graphit, Mitte heller, Ränder dunkler
-      halcyon-purple: "#2a2e34"
-      halcyon-cyan: "#3a3f45"
-      halcyon-orange: "#25282c"
-      halcyon-teal: "#2c3034"
+      halcyon-purple: "#b79cff"
+      halcyon-cyan: "#5ccbe8"
+      halcyon-orange: "#ffa45c"
+      halcyon-teal: "#4fd0be"
       halcyon-on: "rgba(168, 156, 242, 0.30)"
       halcyon-on-ink: "#d0c8fb"
       halcyon-on-shadow: "inset -0.77px 0.64px 0 rgba(255, 255, 255, 0.22), inset 0.77px -0.64px 0 rgba(255, 255, 255, 0.22), inset 0 0 0 1px rgba(168, 156, 242, 0.45), inset 0 18px 24px -14px rgba(255, 255, 255, 0.12), 0 0 20px -4px rgba(168, 156, 242, 0.40)"
@@ -201,21 +211,17 @@ Halcyon Lavender:
 
 Halcyon Amber:
   halcyon-author: Coasting24
-  coasting24: "on"
-  coasting24-wxband: "on"
-  coasting24-wxicons: "on"
   halcyon-extends: Glass
-  # Für die vorgeschlagenen Theme-Variablen (Branch feat/theme-tokens). Halcyon 1.15.0 kennt sie noch nicht und übergeht sie
-  halcyon-media-blur: "0.35"
-  halcyon-media-shade: "rgba(0, 0, 0, 0.4)"
-  halcyon-button-shadow: "var(--halcyon-tile-shadow)"
-  halcyon-offline-line: "var(--ha-card-border-color)"
   # Begrüßung (und gezeichneter Himmel) in der Akzentfarbe, halb durchsichtig, ohne Sonne/Mond
   halcyon-sky-morning: "linear-gradient(165deg, color-mix(in srgb, color-mix(in srgb, var(--halcyon-accent) 38%, #ffffff) 50%, transparent) 0%, color-mix(in srgb, color-mix(in srgb, var(--halcyon-accent) 68%, #ffffff) 50%, transparent) 50%, color-mix(in srgb, color-mix(in srgb, var(--halcyon-accent) 92%, #ffffff) 50%, transparent) 100%)"
   halcyon-sky-day: "linear-gradient(165deg, color-mix(in srgb, color-mix(in srgb, var(--halcyon-accent) 38%, #ffffff) 50%, transparent) 0%, color-mix(in srgb, color-mix(in srgb, var(--halcyon-accent) 68%, #ffffff) 50%, transparent) 50%, color-mix(in srgb, color-mix(in srgb, var(--halcyon-accent) 92%, #ffffff) 50%, transparent) 100%)"
   halcyon-sky-evening: "linear-gradient(165deg, color-mix(in srgb, color-mix(in srgb, var(--halcyon-accent) 38%, #ffffff) 50%, transparent) 0%, color-mix(in srgb, color-mix(in srgb, var(--halcyon-accent) 68%, #ffffff) 50%, transparent) 50%, color-mix(in srgb, color-mix(in srgb, var(--halcyon-accent) 92%, #ffffff) 50%, transparent) 100%)"
   halcyon-sky-night: "linear-gradient(165deg, color-mix(in srgb, color-mix(in srgb, var(--halcyon-accent) 38%, #ffffff) 50%, transparent) 0%, color-mix(in srgb, color-mix(in srgb, var(--halcyon-accent) 68%, #ffffff) 50%, transparent) 50%, color-mix(in srgb, color-mix(in srgb, var(--halcyon-accent) 92%, #ffffff) 50%, transparent) 100%)"
   halcyon-sky-orb: "none"
+  # Player: Cover dezenter, Abdunklung leichter. Offline-Geräte mit dem Rand der Karten
+  halcyon-media-blur: "0.35"
+  halcyon-media-shade: "rgba(0, 0, 0, 0.38)"
+  halcyon-offline-line: "var(--ha-card-border-color)"
   # Vorhersage ohne eigene Box
   halcyon-sky-panel: "transparent"
   halcyon-sky-line: "transparent"
@@ -226,10 +232,8 @@ Halcyon Amber:
   halcyon-blur: "2.2"
   modes:
     light:
-      # Seitenbild wie GlassHome (Bild + Vignette), gesetzt über /local/halcyon-coasting-bg.js
-      coasting-page: "on"
-      coasting-page-bg: "radial-gradient(75% 70% at 50% 45%, rgba(0,0,0,0) 40%, rgba(0,0,0,0.59) 100%), url('/local/halcyon-bg-amber.webp') center / cover no-repeat"
-      halcyon-page: "var(--coasting-page-bg)"
+      # Seitenbild wie GlassHome (Bild + Vignette)
+      halcyon-page: "radial-gradient(75% 70% at 50% 45%, rgba(0,0,0,0) 40%, rgba(0,0,0,0.59) 100%), url('/local/halcyon-bg-amber.webp') center / cover no-repeat"
       # GlassHome-Formel (.glass): 1-px-Rand, je eine feine Lichtkante
       # an Licht- und Gegenseite, weicher Schein oben innen, leichter Schatten unten innen,
       # Glanz oben rechts, schräger Schatten außen nach links unten, Blur ~23 px.
@@ -240,7 +244,7 @@ Halcyon Amber:
       halcyon-surface-3: "rgba(255, 255, 255, 0.60)"
       halcyon-card-shadow: "-7.66px 6.43px 30px -16px rgba(0,0,0,0.52), inset -0.77px 0.64px 0 rgba(255,255,255,0.325), inset -0.25px 2.8px 5px -3px rgba(255,255,255,0.0975), inset 0.25px -2.8px 4px -2px rgba(0,0,0,0.0234), inset 0.77px -0.64px 0 rgba(255,255,255,0.325), inset 0 28px 36px -16px rgba(255,255,255,0.51)"
       halcyon-tile-shadow: "inset -0.766px 0.6428px 0 rgba(255, 255, 255, 0.325), inset -0.2464px 2.8176px 5px -3px rgba(255, 255, 255, 0.0975), inset 0.2464px -2.8176px 4px -2px rgba(0, 0, 0, 0.0234), inset 0.766px -0.6428px 0 rgba(255, 255, 255, 0.325), inset 0 0 0 1px rgba(219, 219, 219, 0.6), inset 0 28px 36px -16px rgba(255, 255, 255, 0.51)"
-      coasting24-button-shadow: "inset -0.766px 0.6428px 0 rgba(255, 255, 255, 0.325), inset -0.2464px 2.8176px 5px -3px rgba(255, 255, 255, 0.0975), inset 0.2464px -2.8176px 4px -2px rgba(0, 0, 0, 0.0234), inset 0.766px -0.6428px 0 rgba(255, 255, 255, 0.325), inset 0 0 0 1px rgba(219, 219, 219, 0.6), inset 0 28px 36px -16px rgba(255, 255, 255, 0.51)"
+      halcyon-button-shadow: "inset -0.766px 0.6428px 0 rgba(255, 255, 255, 0.325), inset -0.2464px 2.8176px 5px -3px rgba(255, 255, 255, 0.0975), inset 0.2464px -2.8176px 4px -2px rgba(0, 0, 0, 0.0234), inset 0.766px -0.6428px 0 rgba(255, 255, 255, 0.325), inset 0 0 0 1px rgba(219, 219, 219, 0.6), inset 0 28px 36px -16px rgba(255, 255, 255, 0.51)"
       card-background-color: "rgba(232, 234, 237, 0.55)"
       ha-card-background: "radial-gradient(120% 120% at 64% 1.5%, rgba(255, 255, 255, 0.10), transparent 58%), linear-gradient(rgba(232, 234, 237, 0.55), rgba(232, 234, 237, 0.55))"
       ha-card-border-color: "rgba(219, 219, 219, 0.6)"
@@ -250,10 +254,10 @@ Halcyon Amber:
       halcyon-text-2: "#3a4148"
       halcyon-accent: "#b07a28"
       halcyon-accent-text: "#8a5d17"
-      halcyon-purple: "#f4f4f4"
-      halcyon-cyan: "#f4f4f4"
-      halcyon-orange: "#f4f4f4"
-      halcyon-teal: "#f4f4f4"
+      halcyon-purple: "#7d58c9"
+      halcyon-cyan: "#0b87a6"
+      halcyon-orange: "#c2621a"
+      halcyon-teal: "#0f8478"
       halcyon-on: "rgba(176, 122, 40, 0.26)"
       halcyon-on-ink: "#4f330a"
       halcyon-on-shadow: "inset -0.766px 0.6428px 0 rgba(255, 255, 255, 0.325), inset -0.2464px 2.8176px 5px -3px rgba(255, 255, 255, 0.0975), inset 0.2464px -2.8176px 4px -2px rgba(0, 0, 0, 0.0234), inset 0.766px -0.6428px 0 rgba(255, 255, 255, 0.325), inset 0 0 0 1px rgba(219, 219, 219, 0.6), inset 0 28px 36px -16px rgba(255, 255, 255, 0.51)"
@@ -263,7 +267,18 @@ Halcyon Amber:
       halcyon-badge-ink: "#ffffff"
       halcyon-warn: "#e0892a"
       halcyon-warn-text: "#7a4800"
+      # Diagramme und Wetter-Popup: kräftigere Töne, die auf hellem Glas lesbar sind
+      halcyon-chart-green: "#3f7b4e"
+      halcyon-chart-orange: "#a4502e"
+      halcyon-chart-red: "#a84950"
+      halcyon-chart-cyan: "#237599"
+      halcyon-chart-yellow: "#886604"
+      halcyon-chart-purple: "#795d98"
+      halcyon-chart-teal: "#1d7c6c"
+      halcyon-chart-blue: "var(--halcyon-accent)"
     dark:
+      # Seitenverlauf mit den bisherigen Grautönen, damit die echten Farben unten ihn nicht färben
+      halcyon-page: "radial-gradient(70% 60% at 4% 6%, color-mix(in srgb, var(--halcyon-accent) 60%, transparent) 0%, color-mix(in srgb, var(--halcyon-accent) 30%, transparent) 45%, transparent 100%), radial-gradient(60% 60% at 98% 10%, color-mix(in srgb, #2a2e34 55%, transparent) 0%, color-mix(in srgb, #2a2e34 27%, transparent) 45%, transparent 100%), radial-gradient(65% 55% at 45% 55%, color-mix(in srgb, #3a3f45 35%, transparent) 0%, color-mix(in srgb, #3a3f45 17%, transparent) 45%, transparent 100%), radial-gradient(70% 65% at 96% 92%, color-mix(in srgb, #25282c 42%, transparent) 0%, color-mix(in srgb, #25282c 21%, transparent) 45%, transparent 100%), radial-gradient(70% 65% at 6% 98%, color-mix(in srgb, #2c3034 50%, transparent) 0%, color-mix(in srgb, #2c3034 25%, transparent) 45%, transparent 100%), linear-gradient(160deg, color-mix(in srgb, var(--halcyon-accent) 16%, var(--halcyon-bg)), var(--halcyon-bg) 55%, color-mix(in srgb, #2c3034 14%, var(--halcyon-bg)))"
       # GlassHome-Formel dunkel (.glass in .dark): graphitgraues Glas, dunkler 1-px-Rand,
       # zarte Lichtkanten (auf wg-host-rim-Stärke angehoben), schräger Schatten außen.
       halcyon-bg: "#1c1f23"
@@ -273,7 +288,7 @@ Halcyon Amber:
       halcyon-surface-3: "rgba(255, 255, 255, 0.11)"
       halcyon-card-shadow: "-7.66px 6.43px 30px -16px rgba(0, 0, 0, 0.75), inset -0.77px 0.64px 0 rgba(255, 255, 255, 0.16), inset -0.25px 2.8px 5px -3px rgba(255, 255, 255, 0.14), inset 0.25px -2.8px 4px -2px rgba(0, 0, 0, 0.18), inset 0.77px -0.64px 0 rgba(255, 255, 255, 0.10), inset 0 0 0 1px rgba(255, 255, 255, 0.05), inset 0 28px 36px -16px rgba(255, 255, 255, 0.10)"
       halcyon-tile-shadow: "inset -0.77px 0.64px 0 rgba(255, 255, 255, 0.11), inset -0.25px 2.4px 4px -2px rgba(255, 255, 255, 0.10), inset 0.77px -0.64px 0 rgba(255, 255, 255, 0.11), inset 0 0 0 1px rgba(255, 255, 255, 0.05), inset 0 18px 24px -14px rgba(255, 255, 255, 0.09)"
-      coasting24-button-shadow: "inset -0.77px 0.64px 0 rgba(255, 255, 255, 0.11), inset -0.25px 2.4px 4px -2px rgba(255, 255, 255, 0.10), inset 0.77px -0.64px 0 rgba(255, 255, 255, 0.11), inset 0 0 0 1px rgba(255, 255, 255, 0.05), inset 0 18px 24px -14px rgba(255, 255, 255, 0.09)"
+      halcyon-button-shadow: "inset -0.77px 0.64px 0 rgba(255, 255, 255, 0.11), inset -0.25px 2.4px 4px -2px rgba(255, 255, 255, 0.10), inset 0.77px -0.64px 0 rgba(255, 255, 255, 0.11), inset 0 0 0 1px rgba(255, 255, 255, 0.05), inset 0 18px 24px -14px rgba(255, 255, 255, 0.09)"
       card-background-color: "rgba(62, 66, 72, 0.46)"
       ha-card-background: "radial-gradient(120% 120% at 64% 1.5%, rgba(255, 255, 255, 0.04), transparent 58%), linear-gradient(rgba(62, 66, 72, 0.46), rgba(62, 66, 72, 0.46))"
       ha-card-border-color: "rgba(20, 22, 25, 0.6)"
@@ -285,10 +300,10 @@ Halcyon Amber:
       halcyon-accent: "#e0a64a"
       halcyon-accent-text: "#f5d39a"
       # Hintergrund: neutrales Graphit, Mitte heller, Ränder dunkler
-      halcyon-purple: "#2a2e34"
-      halcyon-cyan: "#3a3f45"
-      halcyon-orange: "#25282c"
-      halcyon-teal: "#2c3034"
+      halcyon-purple: "#b79cff"
+      halcyon-cyan: "#5ccbe8"
+      halcyon-orange: "#ffa45c"
+      halcyon-teal: "#4fd0be"
       halcyon-on: "rgba(235, 180, 92, 0.30)"
       halcyon-on-ink: "#f5d39a"
       halcyon-on-shadow: "inset -0.77px 0.64px 0 rgba(255, 255, 255, 0.22), inset 0.77px -0.64px 0 rgba(255, 255, 255, 0.22), inset 0 0 0 1px rgba(235, 180, 92, 0.45), inset 0 18px 24px -14px rgba(255, 255, 255, 0.12), 0 0 20px -4px rgba(235, 180, 92, 0.40)"
@@ -298,23 +313,20 @@ Halcyon Amber:
       halcyon-warn: "#f0a93a"
       halcyon-warn-text: "#f6c46e"
 
-Halcyon Blue:
+# Akzentfarbe: Peach aus HaCasa (color-peach, #ffa08a). Hell: gleicher Farbton, dunkler, damit Schrift lesbar bleibt.
+Halcyon Peach:
   halcyon-author: Coasting24
-  coasting24: "on"
-  coasting24-wxband: "on"
-  coasting24-wxicons: "on"
   halcyon-extends: Glass
-  # Für die vorgeschlagenen Theme-Variablen (Branch feat/theme-tokens). Halcyon 1.15.0 kennt sie noch nicht und übergeht sie
-  halcyon-media-blur: "0.35"
-  halcyon-media-shade: "rgba(0, 0, 0, 0.4)"
-  halcyon-button-shadow: "var(--halcyon-tile-shadow)"
-  halcyon-offline-line: "var(--ha-card-border-color)"
   # Begrüßung (und gezeichneter Himmel) in der Akzentfarbe, halb durchsichtig, ohne Sonne/Mond
   halcyon-sky-morning: "linear-gradient(165deg, color-mix(in srgb, color-mix(in srgb, var(--halcyon-accent) 38%, #ffffff) 50%, transparent) 0%, color-mix(in srgb, color-mix(in srgb, var(--halcyon-accent) 68%, #ffffff) 50%, transparent) 50%, color-mix(in srgb, color-mix(in srgb, var(--halcyon-accent) 92%, #ffffff) 50%, transparent) 100%)"
   halcyon-sky-day: "linear-gradient(165deg, color-mix(in srgb, color-mix(in srgb, var(--halcyon-accent) 38%, #ffffff) 50%, transparent) 0%, color-mix(in srgb, color-mix(in srgb, var(--halcyon-accent) 68%, #ffffff) 50%, transparent) 50%, color-mix(in srgb, color-mix(in srgb, var(--halcyon-accent) 92%, #ffffff) 50%, transparent) 100%)"
   halcyon-sky-evening: "linear-gradient(165deg, color-mix(in srgb, color-mix(in srgb, var(--halcyon-accent) 38%, #ffffff) 50%, transparent) 0%, color-mix(in srgb, color-mix(in srgb, var(--halcyon-accent) 68%, #ffffff) 50%, transparent) 50%, color-mix(in srgb, color-mix(in srgb, var(--halcyon-accent) 92%, #ffffff) 50%, transparent) 100%)"
   halcyon-sky-night: "linear-gradient(165deg, color-mix(in srgb, color-mix(in srgb, var(--halcyon-accent) 38%, #ffffff) 50%, transparent) 0%, color-mix(in srgb, color-mix(in srgb, var(--halcyon-accent) 68%, #ffffff) 50%, transparent) 50%, color-mix(in srgb, color-mix(in srgb, var(--halcyon-accent) 92%, #ffffff) 50%, transparent) 100%)"
   halcyon-sky-orb: "none"
+  # Player: Cover dezenter, Abdunklung leichter. Offline-Geräte mit dem Rand der Karten
+  halcyon-media-blur: "0.35"
+  halcyon-media-shade: "rgba(0, 0, 0, 0.38)"
+  halcyon-offline-line: "var(--ha-card-border-color)"
   # Vorhersage ohne eigene Box
   halcyon-sky-panel: "transparent"
   halcyon-sky-line: "transparent"
@@ -325,10 +337,8 @@ Halcyon Blue:
   halcyon-blur: "2.2"
   modes:
     light:
-      # Seitenbild wie GlassHome (Bild + Vignette), gesetzt über /local/halcyon-coasting-bg.js
-      coasting-page: "on"
-      coasting-page-bg: "radial-gradient(75% 70% at 50% 45%, rgba(0,0,0,0) 40%, rgba(0,0,0,0.59) 100%), url('/local/halcyon-bg-blue.webp') center / cover no-repeat"
-      halcyon-page: "var(--coasting-page-bg)"
+      # Seitenbild wie GlassHome (Bild + Vignette)
+      halcyon-page: "radial-gradient(75% 70% at 50% 45%, rgba(0,0,0,0) 40%, rgba(0,0,0,0.59) 100%), url('/local/halcyon-bg-peach.webp') center / cover no-repeat"
       # GlassHome-Formel (.glass): 1-px-Rand, je eine feine Lichtkante
       # an Licht- und Gegenseite, weicher Schein oben innen, leichter Schatten unten innen,
       # Glanz oben rechts, schräger Schatten außen nach links unten, Blur ~23 px.
@@ -339,7 +349,7 @@ Halcyon Blue:
       halcyon-surface-3: "rgba(255, 255, 255, 0.60)"
       halcyon-card-shadow: "-7.66px 6.43px 30px -16px rgba(0,0,0,0.52), inset -0.77px 0.64px 0 rgba(255,255,255,0.325), inset -0.25px 2.8px 5px -3px rgba(255,255,255,0.0975), inset 0.25px -2.8px 4px -2px rgba(0,0,0,0.0234), inset 0.77px -0.64px 0 rgba(255,255,255,0.325), inset 0 28px 36px -16px rgba(255,255,255,0.51)"
       halcyon-tile-shadow: "inset -0.766px 0.6428px 0 rgba(255, 255, 255, 0.325), inset -0.2464px 2.8176px 5px -3px rgba(255, 255, 255, 0.0975), inset 0.2464px -2.8176px 4px -2px rgba(0, 0, 0, 0.0234), inset 0.766px -0.6428px 0 rgba(255, 255, 255, 0.325), inset 0 0 0 1px rgba(219, 219, 219, 0.6), inset 0 28px 36px -16px rgba(255, 255, 255, 0.51)"
-      coasting24-button-shadow: "inset -0.766px 0.6428px 0 rgba(255, 255, 255, 0.325), inset -0.2464px 2.8176px 5px -3px rgba(255, 255, 255, 0.0975), inset 0.2464px -2.8176px 4px -2px rgba(0, 0, 0, 0.0234), inset 0.766px -0.6428px 0 rgba(255, 255, 255, 0.325), inset 0 0 0 1px rgba(219, 219, 219, 0.6), inset 0 28px 36px -16px rgba(255, 255, 255, 0.51)"
+      halcyon-button-shadow: "inset -0.766px 0.6428px 0 rgba(255, 255, 255, 0.325), inset -0.2464px 2.8176px 5px -3px rgba(255, 255, 255, 0.0975), inset 0.2464px -2.8176px 4px -2px rgba(0, 0, 0, 0.0234), inset 0.766px -0.6428px 0 rgba(255, 255, 255, 0.325), inset 0 0 0 1px rgba(219, 219, 219, 0.6), inset 0 28px 36px -16px rgba(255, 255, 255, 0.51)"
       card-background-color: "rgba(232, 234, 237, 0.55)"
       ha-card-background: "radial-gradient(120% 120% at 64% 1.5%, rgba(255, 255, 255, 0.10), transparent 58%), linear-gradient(rgba(232, 234, 237, 0.55), rgba(232, 234, 237, 0.55))"
       ha-card-border-color: "rgba(219, 219, 219, 0.6)"
@@ -347,22 +357,33 @@ Halcyon Blue:
       halcyon-blur: "0.55"
       halcyon-text: "#16191d"
       halcyon-text-2: "#3a4148"
-      halcyon-accent: "#2e68b8"
-      halcyon-accent-text: "#22528f"
-      halcyon-purple: "#f4f4f4"
-      halcyon-cyan: "#f4f4f4"
-      halcyon-orange: "#f4f4f4"
-      halcyon-teal: "#f4f4f4"
-      halcyon-on: "rgba(46, 104, 184, 0.26)"
-      halcyon-on-ink: "#14305a"
+      halcyon-accent: "#bb5641"
+      halcyon-accent-text: "#7f3627"
+      halcyon-purple: "#7d58c9"
+      halcyon-cyan: "#0b87a6"
+      halcyon-orange: "#c2621a"
+      halcyon-teal: "#0f8478"
+      halcyon-on: "rgba(255, 160, 138, 0.50)"
+      halcyon-on-ink: "#55251b"
       halcyon-on-shadow: "inset -0.766px 0.6428px 0 rgba(255, 255, 255, 0.325), inset -0.2464px 2.8176px 5px -3px rgba(255, 255, 255, 0.0975), inset 0.2464px -2.8176px 4px -2px rgba(0, 0, 0, 0.0234), inset 0.766px -0.6428px 0 rgba(255, 255, 255, 0.325), inset 0 0 0 1px rgba(219, 219, 219, 0.6), inset 0 28px 36px -16px rgba(255, 255, 255, 0.51)"
-      halcyon-nav-on: "rgba(46, 104, 184, 0.26)"
-      halcyon-nav-on-ink: "#14305a"
+      halcyon-nav-on: "rgba(255, 160, 138, 0.50)"
+      halcyon-nav-on-ink: "#55251b"
       halcyon-nav-on-shadow: "inset -0.766px 0.6428px 0 rgba(255, 255, 255, 0.325), inset -0.2464px 2.8176px 5px -3px rgba(255, 255, 255, 0.0975), inset 0.2464px -2.8176px 4px -2px rgba(0, 0, 0, 0.0234), inset 0.766px -0.6428px 0 rgba(255, 255, 255, 0.325), inset 0 0 0 1px rgba(219, 219, 219, 0.6), inset 0 28px 36px -16px rgba(255, 255, 255, 0.51)"
       halcyon-badge-ink: "#ffffff"
       halcyon-warn: "#e0892a"
       halcyon-warn-text: "#7a4800"
+      # Diagramme und Wetter-Popup: kräftigere Töne, die auf hellem Glas lesbar sind
+      halcyon-chart-green: "#3f7b4e"
+      halcyon-chart-orange: "#a4502e"
+      halcyon-chart-red: "#a84950"
+      halcyon-chart-cyan: "#237599"
+      halcyon-chart-yellow: "#886604"
+      halcyon-chart-purple: "#795d98"
+      halcyon-chart-teal: "#1d7c6c"
+      halcyon-chart-blue: "var(--halcyon-accent)"
     dark:
+      # Seitenverlauf mit den bisherigen Grautönen, damit die echten Farben unten ihn nicht färben
+      halcyon-page: "radial-gradient(70% 60% at 4% 6%, color-mix(in srgb, var(--halcyon-accent) 60%, transparent) 0%, color-mix(in srgb, var(--halcyon-accent) 30%, transparent) 45%, transparent 100%), radial-gradient(60% 60% at 98% 10%, color-mix(in srgb, #2a2e34 55%, transparent) 0%, color-mix(in srgb, #2a2e34 27%, transparent) 45%, transparent 100%), radial-gradient(65% 55% at 45% 55%, color-mix(in srgb, #3a3f45 35%, transparent) 0%, color-mix(in srgb, #3a3f45 17%, transparent) 45%, transparent 100%), radial-gradient(70% 65% at 96% 92%, color-mix(in srgb, #25282c 42%, transparent) 0%, color-mix(in srgb, #25282c 21%, transparent) 45%, transparent 100%), radial-gradient(70% 65% at 6% 98%, color-mix(in srgb, #2c3034 50%, transparent) 0%, color-mix(in srgb, #2c3034 25%, transparent) 45%, transparent 100%), linear-gradient(160deg, color-mix(in srgb, var(--halcyon-accent) 16%, var(--halcyon-bg)), var(--halcyon-bg) 55%, color-mix(in srgb, #2c3034 14%, var(--halcyon-bg)))"
       # GlassHome-Formel dunkel (.glass in .dark): graphitgraues Glas, dunkler 1-px-Rand,
       # zarte Lichtkanten (auf wg-host-rim-Stärke angehoben), schräger Schatten außen.
       halcyon-bg: "#1c1f23"
@@ -372,7 +393,111 @@ Halcyon Blue:
       halcyon-surface-3: "rgba(255, 255, 255, 0.11)"
       halcyon-card-shadow: "-7.66px 6.43px 30px -16px rgba(0, 0, 0, 0.75), inset -0.77px 0.64px 0 rgba(255, 255, 255, 0.16), inset -0.25px 2.8px 5px -3px rgba(255, 255, 255, 0.14), inset 0.25px -2.8px 4px -2px rgba(0, 0, 0, 0.18), inset 0.77px -0.64px 0 rgba(255, 255, 255, 0.10), inset 0 0 0 1px rgba(255, 255, 255, 0.05), inset 0 28px 36px -16px rgba(255, 255, 255, 0.10)"
       halcyon-tile-shadow: "inset -0.77px 0.64px 0 rgba(255, 255, 255, 0.11), inset -0.25px 2.4px 4px -2px rgba(255, 255, 255, 0.10), inset 0.77px -0.64px 0 rgba(255, 255, 255, 0.11), inset 0 0 0 1px rgba(255, 255, 255, 0.05), inset 0 18px 24px -14px rgba(255, 255, 255, 0.09)"
-      coasting24-button-shadow: "inset -0.77px 0.64px 0 rgba(255, 255, 255, 0.11), inset -0.25px 2.4px 4px -2px rgba(255, 255, 255, 0.10), inset 0.77px -0.64px 0 rgba(255, 255, 255, 0.11), inset 0 0 0 1px rgba(255, 255, 255, 0.05), inset 0 18px 24px -14px rgba(255, 255, 255, 0.09)"
+      halcyon-button-shadow: "inset -0.77px 0.64px 0 rgba(255, 255, 255, 0.11), inset -0.25px 2.4px 4px -2px rgba(255, 255, 255, 0.10), inset 0.77px -0.64px 0 rgba(255, 255, 255, 0.11), inset 0 0 0 1px rgba(255, 255, 255, 0.05), inset 0 18px 24px -14px rgba(255, 255, 255, 0.09)"
+      card-background-color: "rgba(62, 66, 72, 0.46)"
+      ha-card-background: "radial-gradient(120% 120% at 64% 1.5%, rgba(255, 255, 255, 0.04), transparent 58%), linear-gradient(rgba(62, 66, 72, 0.46), rgba(62, 66, 72, 0.46))"
+      ha-card-border-color: "rgba(20, 22, 25, 0.6)"
+      ha-card-border-width: "1px"
+      halcyon-blur: "0.55"
+      halcyon-text: "#eef1f4"
+      halcyon-text-2: "#cdd3d9"
+      halcyon-muted: "#a3abb3"
+      halcyon-accent: "#ffa08a"
+      halcyon-accent-text: "#ffd3c8"
+      # Hintergrund: neutrales Graphit, Mitte heller, Ränder dunkler
+      halcyon-purple: "#b79cff"
+      halcyon-cyan: "#5ccbe8"
+      halcyon-orange: "#ffa45c"
+      halcyon-teal: "#4fd0be"
+      halcyon-on: "rgba(255, 160, 138, 0.30)"
+      halcyon-on-ink: "#ffd3c8"
+      halcyon-on-shadow: "inset -0.77px 0.64px 0 rgba(255, 255, 255, 0.22), inset 0.77px -0.64px 0 rgba(255, 255, 255, 0.22), inset 0 0 0 1px rgba(255, 160, 138, 0.45), inset 0 18px 24px -14px rgba(255, 255, 255, 0.12), 0 0 20px -4px rgba(255, 160, 138, 0.40)"
+      halcyon-nav-on: "rgba(255, 160, 138, 0.30)"
+      halcyon-nav-on-ink: "#ffd3c8"
+      halcyon-nav-on-shadow: "inset -0.77px 0.64px 0 rgba(255, 255, 255, 0.22), inset 0.77px -0.64px 0 rgba(255, 255, 255, 0.22), inset 0 0 0 1px rgba(255, 160, 138, 0.45), inset 0 18px 24px -14px rgba(255, 255, 255, 0.12)"
+      halcyon-warn: "#f0a93a"
+      halcyon-warn-text: "#f6c46e"
+
+Halcyon Blue:
+  halcyon-author: Coasting24
+  halcyon-extends: Glass
+  # Begrüßung (und gezeichneter Himmel) in der Akzentfarbe, halb durchsichtig, ohne Sonne/Mond
+  halcyon-sky-morning: "linear-gradient(165deg, color-mix(in srgb, color-mix(in srgb, var(--halcyon-accent) 38%, #ffffff) 50%, transparent) 0%, color-mix(in srgb, color-mix(in srgb, var(--halcyon-accent) 68%, #ffffff) 50%, transparent) 50%, color-mix(in srgb, color-mix(in srgb, var(--halcyon-accent) 92%, #ffffff) 50%, transparent) 100%)"
+  halcyon-sky-day: "linear-gradient(165deg, color-mix(in srgb, color-mix(in srgb, var(--halcyon-accent) 38%, #ffffff) 50%, transparent) 0%, color-mix(in srgb, color-mix(in srgb, var(--halcyon-accent) 68%, #ffffff) 50%, transparent) 50%, color-mix(in srgb, color-mix(in srgb, var(--halcyon-accent) 92%, #ffffff) 50%, transparent) 100%)"
+  halcyon-sky-evening: "linear-gradient(165deg, color-mix(in srgb, color-mix(in srgb, var(--halcyon-accent) 38%, #ffffff) 50%, transparent) 0%, color-mix(in srgb, color-mix(in srgb, var(--halcyon-accent) 68%, #ffffff) 50%, transparent) 50%, color-mix(in srgb, color-mix(in srgb, var(--halcyon-accent) 92%, #ffffff) 50%, transparent) 100%)"
+  halcyon-sky-night: "linear-gradient(165deg, color-mix(in srgb, color-mix(in srgb, var(--halcyon-accent) 38%, #ffffff) 50%, transparent) 0%, color-mix(in srgb, color-mix(in srgb, var(--halcyon-accent) 68%, #ffffff) 50%, transparent) 50%, color-mix(in srgb, color-mix(in srgb, var(--halcyon-accent) 92%, #ffffff) 50%, transparent) 100%)"
+  halcyon-sky-orb: "none"
+  # Player: Cover dezenter, Abdunklung leichter. Offline-Geräte mit dem Rand der Karten
+  halcyon-media-blur: "0.35"
+  halcyon-media-shade: "rgba(0, 0, 0, 0.38)"
+  halcyon-offline-line: "var(--ha-card-border-color)"
+  # Vorhersage ohne eigene Box
+  halcyon-sky-panel: "transparent"
+  halcyon-sky-line: "transparent"
+  halcyon-font: '"Figtree", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif'
+  halcyon-font-display: '"Figtree", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif'
+  halcyon-num-font: '"Figtree", -apple-system, BlinkMacSystemFont, sans-serif'
+  halcyon-round: "1.35"
+  halcyon-blur: "2.2"
+  modes:
+    light:
+      # Seitenbild wie GlassHome (Bild + Vignette)
+      halcyon-page: "radial-gradient(75% 70% at 50% 45%, rgba(0,0,0,0) 40%, rgba(0,0,0,0.59) 100%), url('/local/halcyon-bg-blue.webp') center / cover no-repeat"
+      # GlassHome-Formel (.glass): 1-px-Rand, je eine feine Lichtkante
+      # an Licht- und Gegenseite, weicher Schein oben innen, leichter Schatten unten innen,
+      # Glanz oben rechts, schräger Schatten außen nach links unten, Blur ~23 px.
+      halcyon-bg: "#f4f4f4"
+      halcyon-bg-2: "#ebebeb"
+      halcyon-surface: "rgba(232, 234, 237, 0.55)"
+      halcyon-surface-2: "rgba(255, 255, 255, 0.40)"
+      halcyon-surface-3: "rgba(255, 255, 255, 0.60)"
+      halcyon-card-shadow: "-7.66px 6.43px 30px -16px rgba(0,0,0,0.52), inset -0.77px 0.64px 0 rgba(255,255,255,0.325), inset -0.25px 2.8px 5px -3px rgba(255,255,255,0.0975), inset 0.25px -2.8px 4px -2px rgba(0,0,0,0.0234), inset 0.77px -0.64px 0 rgba(255,255,255,0.325), inset 0 28px 36px -16px rgba(255,255,255,0.51)"
+      halcyon-tile-shadow: "inset -0.766px 0.6428px 0 rgba(255, 255, 255, 0.325), inset -0.2464px 2.8176px 5px -3px rgba(255, 255, 255, 0.0975), inset 0.2464px -2.8176px 4px -2px rgba(0, 0, 0, 0.0234), inset 0.766px -0.6428px 0 rgba(255, 255, 255, 0.325), inset 0 0 0 1px rgba(219, 219, 219, 0.6), inset 0 28px 36px -16px rgba(255, 255, 255, 0.51)"
+      halcyon-button-shadow: "inset -0.766px 0.6428px 0 rgba(255, 255, 255, 0.325), inset -0.2464px 2.8176px 5px -3px rgba(255, 255, 255, 0.0975), inset 0.2464px -2.8176px 4px -2px rgba(0, 0, 0, 0.0234), inset 0.766px -0.6428px 0 rgba(255, 255, 255, 0.325), inset 0 0 0 1px rgba(219, 219, 219, 0.6), inset 0 28px 36px -16px rgba(255, 255, 255, 0.51)"
+      card-background-color: "rgba(232, 234, 237, 0.55)"
+      ha-card-background: "radial-gradient(120% 120% at 64% 1.5%, rgba(255, 255, 255, 0.10), transparent 58%), linear-gradient(rgba(232, 234, 237, 0.55), rgba(232, 234, 237, 0.55))"
+      ha-card-border-color: "rgba(219, 219, 219, 0.6)"
+      ha-card-border-width: "1px"
+      halcyon-blur: "0.55"
+      halcyon-text: "#16191d"
+      halcyon-text-2: "#3a4148"
+      halcyon-accent: "#2e68b8"
+      halcyon-accent-text: "#22528f"
+      halcyon-purple: "#7d58c9"
+      halcyon-cyan: "#0b87a6"
+      halcyon-orange: "#c2621a"
+      halcyon-teal: "#0f8478"
+      halcyon-on: "rgba(46, 104, 184, 0.26)"
+      halcyon-on-ink: "#14305a"
+      halcyon-on-shadow: "inset -0.766px 0.6428px 0 rgba(255, 255, 255, 0.325), inset -0.2464px 2.8176px 5px -3px rgba(255, 255, 255, 0.0975), inset 0.2464px -2.8176px 4px -2px rgba(0, 0, 0, 0.0234), inset 0.766px -0.6428px 0 rgba(255, 255, 255, 0.325), inset 0 0 0 1px rgba(219, 219, 219, 0.6), inset 0 28px 36px -16px rgba(255, 255, 255, 0.51)"
+      halcyon-nav-on: "rgba(46, 104, 184, 0.26)"
+      halcyon-nav-on-ink: "#14305a"
+      halcyon-nav-on-shadow: "inset -0.766px 0.6428px 0 rgba(255, 255, 255, 0.325), inset -0.2464px 2.8176px 5px -3px rgba(255, 255, 255, 0.0975), inset 0.2464px -2.8176px 4px -2px rgba(0, 0, 0, 0.0234), inset 0.766px -0.6428px 0 rgba(255, 255, 255, 0.325), inset 0 0 0 1px rgba(219, 219, 219, 0.6), inset 0 28px 36px -16px rgba(255, 255, 255, 0.51)"
+      halcyon-badge-ink: "#ffffff"
+      halcyon-warn: "#e0892a"
+      halcyon-warn-text: "#7a4800"
+      # Diagramme und Wetter-Popup: kräftigere Töne, die auf hellem Glas lesbar sind
+      halcyon-chart-green: "#3f7b4e"
+      halcyon-chart-orange: "#a4502e"
+      halcyon-chart-red: "#a84950"
+      halcyon-chart-cyan: "#237599"
+      halcyon-chart-yellow: "#886604"
+      halcyon-chart-purple: "#795d98"
+      halcyon-chart-teal: "#1d7c6c"
+      halcyon-chart-blue: "var(--halcyon-accent)"
+    dark:
+      # Seitenverlauf mit den bisherigen Grautönen, damit die echten Farben unten ihn nicht färben
+      halcyon-page: "radial-gradient(70% 60% at 4% 6%, color-mix(in srgb, var(--halcyon-accent) 60%, transparent) 0%, color-mix(in srgb, var(--halcyon-accent) 30%, transparent) 45%, transparent 100%), radial-gradient(60% 60% at 98% 10%, color-mix(in srgb, #2a2e34 55%, transparent) 0%, color-mix(in srgb, #2a2e34 27%, transparent) 45%, transparent 100%), radial-gradient(65% 55% at 45% 55%, color-mix(in srgb, #3a3f45 35%, transparent) 0%, color-mix(in srgb, #3a3f45 17%, transparent) 45%, transparent 100%), radial-gradient(70% 65% at 96% 92%, color-mix(in srgb, #25282c 42%, transparent) 0%, color-mix(in srgb, #25282c 21%, transparent) 45%, transparent 100%), radial-gradient(70% 65% at 6% 98%, color-mix(in srgb, #2c3034 50%, transparent) 0%, color-mix(in srgb, #2c3034 25%, transparent) 45%, transparent 100%), linear-gradient(160deg, color-mix(in srgb, var(--halcyon-accent) 16%, var(--halcyon-bg)), var(--halcyon-bg) 55%, color-mix(in srgb, #2c3034 14%, var(--halcyon-bg)))"
+      # GlassHome-Formel dunkel (.glass in .dark): graphitgraues Glas, dunkler 1-px-Rand,
+      # zarte Lichtkanten (auf wg-host-rim-Stärke angehoben), schräger Schatten außen.
+      halcyon-bg: "#1c1f23"
+      halcyon-bg-2: "#15171a"
+      halcyon-surface: "rgba(62, 66, 72, 0.46)"
+      halcyon-surface-2: "rgba(255, 255, 255, 0.06)"
+      halcyon-surface-3: "rgba(255, 255, 255, 0.11)"
+      halcyon-card-shadow: "-7.66px 6.43px 30px -16px rgba(0, 0, 0, 0.75), inset -0.77px 0.64px 0 rgba(255, 255, 255, 0.16), inset -0.25px 2.8px 5px -3px rgba(255, 255, 255, 0.14), inset 0.25px -2.8px 4px -2px rgba(0, 0, 0, 0.18), inset 0.77px -0.64px 0 rgba(255, 255, 255, 0.10), inset 0 0 0 1px rgba(255, 255, 255, 0.05), inset 0 28px 36px -16px rgba(255, 255, 255, 0.10)"
+      halcyon-tile-shadow: "inset -0.77px 0.64px 0 rgba(255, 255, 255, 0.11), inset -0.25px 2.4px 4px -2px rgba(255, 255, 255, 0.10), inset 0.77px -0.64px 0 rgba(255, 255, 255, 0.11), inset 0 0 0 1px rgba(255, 255, 255, 0.05), inset 0 18px 24px -14px rgba(255, 255, 255, 0.09)"
+      halcyon-button-shadow: "inset -0.77px 0.64px 0 rgba(255, 255, 255, 0.11), inset -0.25px 2.4px 4px -2px rgba(255, 255, 255, 0.10), inset 0.77px -0.64px 0 rgba(255, 255, 255, 0.11), inset 0 0 0 1px rgba(255, 255, 255, 0.05), inset 0 18px 24px -14px rgba(255, 255, 255, 0.09)"
       card-background-color: "rgba(62, 66, 72, 0.46)"
       ha-card-background: "radial-gradient(120% 120% at 64% 1.5%, rgba(255, 255, 255, 0.04), transparent 58%), linear-gradient(rgba(62, 66, 72, 0.46), rgba(62, 66, 72, 0.46))"
       ha-card-border-color: "rgba(20, 22, 25, 0.6)"
@@ -384,10 +509,10 @@ Halcyon Blue:
       halcyon-accent: "#5f9be6"
       halcyon-accent-text: "#b0d0fa"
       # Hintergrund: neutrales Graphit, Mitte heller, Ränder dunkler
-      halcyon-purple: "#2a2e34"
-      halcyon-cyan: "#3a3f45"
-      halcyon-orange: "#25282c"
-      halcyon-teal: "#2c3034"
+      halcyon-purple: "#b79cff"
+      halcyon-cyan: "#5ccbe8"
+      halcyon-orange: "#ffa45c"
+      halcyon-teal: "#4fd0be"
       halcyon-on: "rgba(111, 168, 238, 0.30)"
       halcyon-on-ink: "#b0d0fa"
       halcyon-on-shadow: "inset -0.77px 0.64px 0 rgba(255, 255, 255, 0.22), inset 0.77px -0.64px 0 rgba(255, 255, 255, 0.22), inset 0 0 0 1px rgba(111, 168, 238, 0.45), inset 0 18px 24px -14px rgba(255, 255, 255, 0.12), 0 0 20px -4px rgba(111, 168, 238, 0.40)"
@@ -396,3 +521,505 @@ Halcyon Blue:
       halcyon-nav-on-shadow: "inset -0.77px 0.64px 0 rgba(255, 255, 255, 0.22), inset 0.77px -0.64px 0 rgba(255, 255, 255, 0.22), inset 0 0 0 1px rgba(111, 168, 238, 0.45), inset 0 18px 24px -14px rgba(255, 255, 255, 0.12)"
       halcyon-warn: "#f0a93a"
       halcyon-warn-text: "#f6c46e"
+
+# Akzentfarbe: Aqua Splash (14-4812), am Bildschirm etwa #83ced0. Hell: gleicher Farbton, dunkler, damit Schrift lesbar bleibt.
+Halcyon Aqua Splash:
+  halcyon-author: Coasting24
+  halcyon-extends: Glass
+  # Begrüßung (und gezeichneter Himmel) in der Akzentfarbe, halb durchsichtig, ohne Sonne/Mond
+  halcyon-sky-morning: "linear-gradient(165deg, color-mix(in srgb, color-mix(in srgb, var(--halcyon-accent) 38%, #ffffff) 50%, transparent) 0%, color-mix(in srgb, color-mix(in srgb, var(--halcyon-accent) 68%, #ffffff) 50%, transparent) 50%, color-mix(in srgb, color-mix(in srgb, var(--halcyon-accent) 92%, #ffffff) 50%, transparent) 100%)"
+  halcyon-sky-day: "linear-gradient(165deg, color-mix(in srgb, color-mix(in srgb, var(--halcyon-accent) 38%, #ffffff) 50%, transparent) 0%, color-mix(in srgb, color-mix(in srgb, var(--halcyon-accent) 68%, #ffffff) 50%, transparent) 50%, color-mix(in srgb, color-mix(in srgb, var(--halcyon-accent) 92%, #ffffff) 50%, transparent) 100%)"
+  halcyon-sky-evening: "linear-gradient(165deg, color-mix(in srgb, color-mix(in srgb, var(--halcyon-accent) 38%, #ffffff) 50%, transparent) 0%, color-mix(in srgb, color-mix(in srgb, var(--halcyon-accent) 68%, #ffffff) 50%, transparent) 50%, color-mix(in srgb, color-mix(in srgb, var(--halcyon-accent) 92%, #ffffff) 50%, transparent) 100%)"
+  halcyon-sky-night: "linear-gradient(165deg, color-mix(in srgb, color-mix(in srgb, var(--halcyon-accent) 38%, #ffffff) 50%, transparent) 0%, color-mix(in srgb, color-mix(in srgb, var(--halcyon-accent) 68%, #ffffff) 50%, transparent) 50%, color-mix(in srgb, color-mix(in srgb, var(--halcyon-accent) 92%, #ffffff) 50%, transparent) 100%)"
+  halcyon-sky-orb: "none"
+  # Player: Cover dezenter, Abdunklung leichter. Offline-Geräte mit dem Rand der Karten
+  halcyon-media-blur: "0.35"
+  halcyon-media-shade: "rgba(0, 0, 0, 0.38)"
+  halcyon-offline-line: "var(--ha-card-border-color)"
+  # Vorhersage ohne eigene Box
+  halcyon-sky-panel: "transparent"
+  halcyon-sky-line: "transparent"
+  halcyon-font: '"Figtree", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif'
+  halcyon-font-display: '"Figtree", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif'
+  halcyon-num-font: '"Figtree", -apple-system, BlinkMacSystemFont, sans-serif'
+  halcyon-round: "1.35"
+  halcyon-blur: "2.2"
+  modes:
+    light:
+      # GlassHome-Formel (.glass): 1-px-Rand, je eine feine Lichtkante
+      # an Licht- und Gegenseite, weicher Schein oben innen, leichter Schatten unten innen,
+      # Glanz oben rechts, schräger Schatten außen nach links unten, Blur ~23 px.
+      halcyon-bg: "#f4f4f4"
+      halcyon-bg-2: "#ebebeb"
+      halcyon-surface: "rgba(232, 234, 237, 0.55)"
+      halcyon-surface-2: "rgba(255, 255, 255, 0.40)"
+      halcyon-surface-3: "rgba(255, 255, 255, 0.60)"
+      halcyon-card-shadow: "-7.66px 6.43px 30px -16px rgba(0,0,0,0.52), inset -0.77px 0.64px 0 rgba(255,255,255,0.325), inset -0.25px 2.8px 5px -3px rgba(255,255,255,0.0975), inset 0.25px -2.8px 4px -2px rgba(0,0,0,0.0234), inset 0.77px -0.64px 0 rgba(255,255,255,0.325), inset 0 28px 36px -16px rgba(255,255,255,0.51)"
+      halcyon-tile-shadow: "inset -0.766px 0.6428px 0 rgba(255, 255, 255, 0.325), inset -0.2464px 2.8176px 5px -3px rgba(255, 255, 255, 0.0975), inset 0.2464px -2.8176px 4px -2px rgba(0, 0, 0, 0.0234), inset 0.766px -0.6428px 0 rgba(255, 255, 255, 0.325), inset 0 0 0 1px rgba(219, 219, 219, 0.6), inset 0 28px 36px -16px rgba(255, 255, 255, 0.51)"
+      halcyon-button-shadow: "inset -0.766px 0.6428px 0 rgba(255, 255, 255, 0.325), inset -0.2464px 2.8176px 5px -3px rgba(255, 255, 255, 0.0975), inset 0.2464px -2.8176px 4px -2px rgba(0, 0, 0, 0.0234), inset 0.766px -0.6428px 0 rgba(255, 255, 255, 0.325), inset 0 0 0 1px rgba(219, 219, 219, 0.6), inset 0 28px 36px -16px rgba(255, 255, 255, 0.51)"
+      card-background-color: "rgba(232, 234, 237, 0.55)"
+      ha-card-background: "radial-gradient(120% 120% at 64% 1.5%, rgba(255, 255, 255, 0.10), transparent 58%), linear-gradient(rgba(232, 234, 237, 0.55), rgba(232, 234, 237, 0.55))"
+      ha-card-border-color: "rgba(219, 219, 219, 0.6)"
+      ha-card-border-width: "1px"
+      halcyon-blur: "0.55"
+      halcyon-text: "#16191d"
+      halcyon-text-2: "#3a4148"
+      halcyon-accent: "#1b7b80"
+      halcyon-accent-text: "#125b5f"
+      halcyon-on-ink: "#0b3f42"
+      halcyon-on-shadow: "inset -0.766px 0.6428px 0 rgba(255, 255, 255, 0.325), inset -0.2464px 2.8176px 5px -3px rgba(255, 255, 255, 0.0975), inset 0.2464px -2.8176px 4px -2px rgba(0, 0, 0, 0.0234), inset 0.766px -0.6428px 0 rgba(255, 255, 255, 0.325), inset 0 0 0 1px rgba(219, 219, 219, 0.6), inset 0 28px 36px -16px rgba(255, 255, 255, 0.51)"
+      halcyon-nav-on-shadow: "inset -0.766px 0.6428px 0 rgba(255, 255, 255, 0.325), inset -0.2464px 2.8176px 5px -3px rgba(255, 255, 255, 0.0975), inset 0.2464px -2.8176px 4px -2px rgba(0, 0, 0, 0.0234), inset 0.766px -0.6428px 0 rgba(255, 255, 255, 0.325), inset 0 0 0 1px rgba(219, 219, 219, 0.6), inset 0 28px 36px -16px rgba(255, 255, 255, 0.51)"
+      halcyon-badge-ink: "#ffffff"
+      halcyon-warn: "#e0892a"
+      halcyon-warn-text: "#7a4800"
+      # Pantone „Zwischen Wellen und Dünen“ (Surf & Turf): Foam Green #b3c69b, Surf Spray #b3c9c1, Aqua Splash #83ced0,
+      # Niagara #5587a6, Seed Pearl #e6dac5, Sun Kiss #ebd1bc, Cuban Sand #c2a68d, Dolphin #9c979b.
+      # Geräte an = Aqua, Menü und Reiter = Sand, Seite = Verlauf vom Wasser zur Düne. Wo Schrift darauf steht, dunklere oder hellere Töne davon.
+      halcyon-page: "radial-gradient(60% 55% at 50% 42%, rgba(255,255,255,0.55) 0%, rgba(255,255,255,0) 100%), linear-gradient(152deg, #83ced0 0%, #b3c9c1 26%, #e6dac5 52%, #ebd1bc 74%, #c2a68d 100%)"
+      halcyon-sky-morning: "linear-gradient(118deg, color-mix(in srgb, #2f8b90 78%, transparent) 0%, color-mix(in srgb, #4d7f9e 78%, transparent) 55%, color-mix(in srgb, #ad8e73 78%, transparent) 100%)"
+      halcyon-sky-day: "linear-gradient(118deg, color-mix(in srgb, #2f8b90 78%, transparent) 0%, color-mix(in srgb, #4d7f9e 78%, transparent) 55%, color-mix(in srgb, #ad8e73 78%, transparent) 100%)"
+      halcyon-sky-evening: "linear-gradient(118deg, color-mix(in srgb, #2f8b90 78%, transparent) 0%, color-mix(in srgb, #4d7f9e 78%, transparent) 55%, color-mix(in srgb, #ad8e73 78%, transparent) 100%)"
+      halcyon-sky-night: "linear-gradient(118deg, color-mix(in srgb, #2f8b90 78%, transparent) 0%, color-mix(in srgb, #4d7f9e 78%, transparent) 55%, color-mix(in srgb, #ad8e73 78%, transparent) 100%)"
+      halcyon-on: "rgba(131, 206, 208, 0.60)"
+      halcyon-nav-on: "rgba(235, 209, 188, 0.85)"
+      halcyon-nav-on-ink: "#4a3222"
+      halcyon-red: "#a84a3e"
+      halcyon-yellow: "#80652c"
+      halcyon-green: "#55763a"
+      halcyon-orange: "#8f5f3c"
+      halcyon-teal: "#3f7468"
+      halcyon-cyan: "#3a6d8e"
+      halcyon-purple: "#6f6872"
+      halcyon-chart-green: "#55763a"
+      halcyon-chart-teal: "#3f7468"
+      halcyon-chart-blue: "#1b7b80"
+      halcyon-chart-cyan: "#3a6d8e"
+      halcyon-chart-yellow: "#80652c"
+      halcyon-chart-orange: "#8f5f3c"
+      halcyon-chart-red: "#a84a3e"
+      halcyon-chart-purple: "#6f6872"
+      halcyon-heat: "#b1774a"
+      halcyon-cool: "#558aab"
+      halcyon-kind-climate: "#ebd1bc"
+      halcyon-kind-fan: "#b3c69b"
+      halcyon-kind-vacuum: "#b3c9c1"
+      halcyon-kind-media: "#aba6aa"
+      halcyon-kind-lock: "#c2a68d"
+      halcyon-kind-ink: "#1f2a2e"
+      halcyon-tile-temp: "#8f6242"
+      halcyon-tile-hum: "#2f7478"
+      halcyon-tile-air: "#5b7340"
+      halcyon-tile-power: "#7d6330"
+      halcyon-tile-sky: "#3a6d8e"
+      halcyon-tile-sun: "#8a6534"
+      halcyon-tile-wind: "#4a7167"
+      halcyon-tile-rain: "#3f6f91"
+      halcyon-tile-time: "#6f6872"
+      halcyon-tile-net: "#1b7b80"
+      halcyon-tile-warn: "#a84a3e"
+    dark:
+      # GlassHome-Formel dunkel (.glass in .dark): graphitgraues Glas, dunkler 1-px-Rand,
+      # zarte Lichtkanten (auf wg-host-rim-Stärke angehoben), schräger Schatten außen.
+      halcyon-bg: "#1c1f23"
+      halcyon-bg-2: "#15171a"
+      halcyon-surface: "rgba(62, 66, 72, 0.46)"
+      halcyon-surface-2: "rgba(255, 255, 255, 0.06)"
+      halcyon-surface-3: "rgba(255, 255, 255, 0.11)"
+      halcyon-card-shadow: "-7.66px 6.43px 30px -16px rgba(0, 0, 0, 0.75), inset -0.77px 0.64px 0 rgba(255, 255, 255, 0.16), inset -0.25px 2.8px 5px -3px rgba(255, 255, 255, 0.14), inset 0.25px -2.8px 4px -2px rgba(0, 0, 0, 0.18), inset 0.77px -0.64px 0 rgba(255, 255, 255, 0.10), inset 0 0 0 1px rgba(255, 255, 255, 0.05), inset 0 28px 36px -16px rgba(255, 255, 255, 0.10)"
+      halcyon-tile-shadow: "inset -0.77px 0.64px 0 rgba(255, 255, 255, 0.11), inset -0.25px 2.4px 4px -2px rgba(255, 255, 255, 0.10), inset 0.77px -0.64px 0 rgba(255, 255, 255, 0.11), inset 0 0 0 1px rgba(255, 255, 255, 0.05), inset 0 18px 24px -14px rgba(255, 255, 255, 0.09)"
+      halcyon-button-shadow: "inset -0.77px 0.64px 0 rgba(255, 255, 255, 0.11), inset -0.25px 2.4px 4px -2px rgba(255, 255, 255, 0.10), inset 0.77px -0.64px 0 rgba(255, 255, 255, 0.11), inset 0 0 0 1px rgba(255, 255, 255, 0.05), inset 0 18px 24px -14px rgba(255, 255, 255, 0.09)"
+      card-background-color: "rgba(62, 66, 72, 0.46)"
+      ha-card-background: "radial-gradient(120% 120% at 64% 1.5%, rgba(255, 255, 255, 0.04), transparent 58%), linear-gradient(rgba(62, 66, 72, 0.46), rgba(62, 66, 72, 0.46))"
+      ha-card-border-color: "rgba(20, 22, 25, 0.6)"
+      ha-card-border-width: "1px"
+      halcyon-blur: "0.55"
+      halcyon-text: "#eef1f4"
+      halcyon-text-2: "#cdd3d9"
+      halcyon-muted: "#a3abb3"
+      halcyon-accent: "#83ced0"
+      halcyon-accent-text: "#c4ecee"
+      # Hintergrund: neutrales Graphit, Mitte heller, Ränder dunkler
+      halcyon-on-ink: "#c4ecee"
+      halcyon-on-shadow: "inset -0.77px 0.64px 0 rgba(255, 255, 255, 0.22), inset 0.77px -0.64px 0 rgba(255, 255, 255, 0.22), inset 0 0 0 1px rgba(131, 206, 208, 0.45), inset 0 18px 24px -14px rgba(255, 255, 255, 0.12), 0 0 20px -4px rgba(131, 206, 208, 0.40)"
+      halcyon-nav-on-shadow: "inset -0.77px 0.64px 0 rgba(255, 255, 255, 0.22), inset 0.77px -0.64px 0 rgba(255, 255, 255, 0.22), inset 0 0 0 1px rgba(194, 166, 141, 0.45), inset 0 18px 24px -14px rgba(255, 255, 255, 0.12)"
+      halcyon-warn: "#f0a93a"
+      halcyon-warn-text: "#f6c46e"
+      # Pantone „Zwischen Wellen und Dünen“ (Surf & Turf): Foam Green #b3c69b, Surf Spray #b3c9c1, Aqua Splash #83ced0,
+      # Niagara #5587a6, Seed Pearl #e6dac5, Sun Kiss #ebd1bc, Cuban Sand #c2a68d, Dolphin #9c979b.
+      # Geräte an = Aqua, Menü und Reiter = Sand, Seite = Verlauf vom Wasser zur Düne. Wo Schrift darauf steht, dunklere oder hellere Töne davon.
+      halcyon-page: "radial-gradient(70% 60% at 4% 6%, rgba(131,206,208,0.50) 0%, rgba(131,206,208,0.22) 45%, transparent 100%), radial-gradient(60% 60% at 6% 98%, rgba(85,135,166,0.42) 0%, rgba(85,135,166,0.18) 45%, transparent 100%), radial-gradient(75% 70% at 98% 96%, rgba(194,166,141,0.46) 0%, rgba(194,166,141,0.20) 45%, transparent 100%), radial-gradient(55% 50% at 98% 6%, rgba(156,151,155,0.22) 0%, transparent 100%), #1c1f23"
+      halcyon-sky-morning: "linear-gradient(118deg, color-mix(in srgb, #3f8f93 66%, transparent) 0%, color-mix(in srgb, #4a7592 66%, transparent) 55%, color-mix(in srgb, #94785f 66%, transparent) 100%)"
+      halcyon-sky-day: "linear-gradient(118deg, color-mix(in srgb, #3f8f93 66%, transparent) 0%, color-mix(in srgb, #4a7592 66%, transparent) 55%, color-mix(in srgb, #94785f 66%, transparent) 100%)"
+      halcyon-sky-evening: "linear-gradient(118deg, color-mix(in srgb, #3f8f93 66%, transparent) 0%, color-mix(in srgb, #4a7592 66%, transparent) 55%, color-mix(in srgb, #94785f 66%, transparent) 100%)"
+      halcyon-sky-night: "linear-gradient(118deg, color-mix(in srgb, #3f8f93 66%, transparent) 0%, color-mix(in srgb, #4a7592 66%, transparent) 55%, color-mix(in srgb, #94785f 66%, transparent) 100%)"
+      halcyon-on: "rgba(131, 206, 208, 0.30)"
+      halcyon-nav-on: "rgba(194, 166, 141, 0.34)"
+      halcyon-nav-on-ink: "#f3dfcd"
+      halcyon-red: "#f0a08c"
+      halcyon-yellow: "#e6d3a8"
+      halcyon-green: "#b3c69b"
+      halcyon-orange: "#e9b994"
+      halcyon-teal: "#b3c9c1"
+      halcyon-cyan: "#7fb2d0"
+      halcyon-purple: "#b9b3b9"
+      halcyon-chart-green: "#b3c69b"
+      halcyon-chart-teal: "#b3c9c1"
+      halcyon-chart-blue: "#83ced0"
+      halcyon-chart-cyan: "#7fb2d0"
+      halcyon-chart-yellow: "#e6d3a8"
+      halcyon-chart-orange: "#e9b994"
+      halcyon-chart-red: "#f0a08c"
+      halcyon-chart-purple: "#b9b3b9"
+      halcyon-heat: "#e9b994"
+      halcyon-cool: "#7fb2d0"
+      halcyon-kind-climate: "rgba(235, 209, 188, 0.34)"
+      halcyon-kind-fan: "rgba(179, 198, 155, 0.34)"
+      halcyon-kind-vacuum: "rgba(179, 201, 193, 0.32)"
+      halcyon-kind-media: "rgba(156, 151, 155, 0.36)"
+      halcyon-kind-lock: "rgba(194, 166, 141, 0.36)"
+      halcyon-kind-ink: "#f6f1ea"
+      halcyon-tile-temp: "#8f6242"
+      halcyon-tile-hum: "#2f7478"
+      halcyon-tile-air: "#5b7340"
+      halcyon-tile-power: "#7d6330"
+      halcyon-tile-sky: "#3a6d8e"
+      halcyon-tile-sun: "#8a6534"
+      halcyon-tile-wind: "#4a7167"
+      halcyon-tile-rain: "#3f6f91"
+      halcyon-tile-time: "#6f6872"
+      halcyon-tile-net: "#1b7b80"
+      halcyon-tile-warn: "#a84a3e"
+
+# Akzentfarbe: Cloud Dancer (11-4201), am Bildschirm etwa #f0efeb. Hell: warmes Taupe, da das fast reine Weiß dort nicht zu sehen wäre.
+Halcyon Cloud Dancer:
+  halcyon-author: Coasting24
+  halcyon-extends: Glass
+  # Begrüßung (und gezeichneter Himmel) in der Akzentfarbe, halb durchsichtig, ohne Sonne/Mond
+  halcyon-sky-morning: "linear-gradient(165deg, color-mix(in srgb, color-mix(in srgb, var(--halcyon-accent) 38%, #ffffff) 50%, transparent) 0%, color-mix(in srgb, color-mix(in srgb, var(--halcyon-accent) 68%, #ffffff) 50%, transparent) 50%, color-mix(in srgb, color-mix(in srgb, var(--halcyon-accent) 92%, #ffffff) 50%, transparent) 100%)"
+  halcyon-sky-day: "linear-gradient(165deg, color-mix(in srgb, color-mix(in srgb, var(--halcyon-accent) 38%, #ffffff) 50%, transparent) 0%, color-mix(in srgb, color-mix(in srgb, var(--halcyon-accent) 68%, #ffffff) 50%, transparent) 50%, color-mix(in srgb, color-mix(in srgb, var(--halcyon-accent) 92%, #ffffff) 50%, transparent) 100%)"
+  halcyon-sky-evening: "linear-gradient(165deg, color-mix(in srgb, color-mix(in srgb, var(--halcyon-accent) 38%, #ffffff) 50%, transparent) 0%, color-mix(in srgb, color-mix(in srgb, var(--halcyon-accent) 68%, #ffffff) 50%, transparent) 50%, color-mix(in srgb, color-mix(in srgb, var(--halcyon-accent) 92%, #ffffff) 50%, transparent) 100%)"
+  halcyon-sky-night: "linear-gradient(165deg, color-mix(in srgb, color-mix(in srgb, var(--halcyon-accent) 38%, #ffffff) 50%, transparent) 0%, color-mix(in srgb, color-mix(in srgb, var(--halcyon-accent) 68%, #ffffff) 50%, transparent) 50%, color-mix(in srgb, color-mix(in srgb, var(--halcyon-accent) 92%, #ffffff) 50%, transparent) 100%)"
+  halcyon-sky-orb: "none"
+  # Player: Cover dezenter, Abdunklung leichter. Offline-Geräte mit dem Rand der Karten
+  halcyon-media-blur: "0.35"
+  halcyon-media-shade: "rgba(0, 0, 0, 0.38)"
+  halcyon-offline-line: "var(--ha-card-border-color)"
+  # Vorhersage ohne eigene Box
+  halcyon-sky-panel: "transparent"
+  halcyon-sky-line: "transparent"
+  halcyon-font: '"Figtree", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif'
+  halcyon-font-display: '"Figtree", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif'
+  halcyon-num-font: '"Figtree", -apple-system, BlinkMacSystemFont, sans-serif'
+  halcyon-round: "1.35"
+  halcyon-blur: "2.2"
+  modes:
+    light:
+      # GlassHome-Formel (.glass): 1-px-Rand, je eine feine Lichtkante
+      # an Licht- und Gegenseite, weicher Schein oben innen, leichter Schatten unten innen,
+      # Glanz oben rechts, schräger Schatten außen nach links unten, Blur ~23 px.
+      halcyon-bg: "#f4f4f4"
+      halcyon-bg-2: "#ebebeb"
+      halcyon-surface: "rgba(232, 234, 237, 0.55)"
+      halcyon-surface-2: "rgba(255, 255, 255, 0.40)"
+      halcyon-surface-3: "rgba(255, 255, 255, 0.60)"
+      halcyon-card-shadow: "-7.66px 6.43px 30px -16px rgba(0,0,0,0.52), inset -0.77px 0.64px 0 rgba(255,255,255,0.325), inset -0.25px 2.8px 5px -3px rgba(255,255,255,0.0975), inset 0.25px -2.8px 4px -2px rgba(0,0,0,0.0234), inset 0.77px -0.64px 0 rgba(255,255,255,0.325), inset 0 28px 36px -16px rgba(255,255,255,0.51)"
+      halcyon-tile-shadow: "inset -0.766px 0.6428px 0 rgba(255, 255, 255, 0.325), inset -0.2464px 2.8176px 5px -3px rgba(255, 255, 255, 0.0975), inset 0.2464px -2.8176px 4px -2px rgba(0, 0, 0, 0.0234), inset 0.766px -0.6428px 0 rgba(255, 255, 255, 0.325), inset 0 0 0 1px rgba(219, 219, 219, 0.6), inset 0 28px 36px -16px rgba(255, 255, 255, 0.51)"
+      halcyon-button-shadow: "inset -0.766px 0.6428px 0 rgba(255, 255, 255, 0.325), inset -0.2464px 2.8176px 5px -3px rgba(255, 255, 255, 0.0975), inset 0.2464px -2.8176px 4px -2px rgba(0, 0, 0, 0.0234), inset 0.766px -0.6428px 0 rgba(255, 255, 255, 0.325), inset 0 0 0 1px rgba(219, 219, 219, 0.6), inset 0 28px 36px -16px rgba(255, 255, 255, 0.51)"
+      card-background-color: "rgba(232, 234, 237, 0.55)"
+      ha-card-background: "radial-gradient(120% 120% at 64% 1.5%, rgba(255, 255, 255, 0.10), transparent 58%), linear-gradient(rgba(232, 234, 237, 0.55), rgba(232, 234, 237, 0.55))"
+      ha-card-border-color: "rgba(219, 219, 219, 0.6)"
+      ha-card-border-width: "1px"
+      halcyon-blur: "0.55"
+      halcyon-text: "#16191d"
+      halcyon-text-2: "#3a4148"
+      halcyon-accent: "#6f695d"
+      halcyon-accent-text: "#534e44"
+      halcyon-on-shadow: "inset -0.766px 0.6428px 0 rgba(255, 255, 255, 0.325), inset -0.2464px 2.8176px 5px -3px rgba(255, 255, 255, 0.0975), inset 0.2464px -2.8176px 4px -2px rgba(0, 0, 0, 0.0234), inset 0.766px -0.6428px 0 rgba(255, 255, 255, 0.325), inset 0 0 0 1px rgba(219, 219, 219, 0.6), inset 0 28px 36px -16px rgba(255, 255, 255, 0.51)"
+      halcyon-nav-on-shadow: "inset -0.766px 0.6428px 0 rgba(255, 255, 255, 0.325), inset -0.2464px 2.8176px 5px -3px rgba(255, 255, 255, 0.0975), inset 0.2464px -2.8176px 4px -2px rgba(0, 0, 0, 0.0234), inset 0.766px -0.6428px 0 rgba(255, 255, 255, 0.325), inset 0 0 0 1px rgba(219, 219, 219, 0.6), inset 0 28px 36px -16px rgba(255, 255, 255, 0.51)"
+      halcyon-badge-ink: "#ffffff"
+      halcyon-warn: "#e0892a"
+      halcyon-warn-text: "#7a4800"
+      # Pantone-Palette zu Cloud Dancer: Lemon Icing #f5ebc8, Nimbus Cloud #d5d5d7, Raindrops on Roses #ebd8dc, Cloud Dancer #f0efeb,
+      # Ice Melt #d4e4f1, Peach Dust #f0d9cc, Almost Aqua #c9d3c0, Orchid Tint #dbd3dc.
+      # Geräte an = Ice Melt, Menü und Reiter = Peach Dust, Seite = Verlauf der Pastelltöne. Wo Schrift darauf steht, dunklere oder hellere Töne davon.
+      halcyon-page: "radial-gradient(60% 55% at 50% 42%, rgba(255,255,255,0.55) 0%, rgba(255,255,255,0) 100%), linear-gradient(152deg, #d5d5d7 0%, #d4e4f1 24%, #f0efeb 48%, #ebd8dc 72%, #f0d9cc 100%)"
+      halcyon-sky-morning: "linear-gradient(118deg, color-mix(in srgb, #56778f 80%, transparent) 0%, color-mix(in srgb, #7d7390 80%, transparent) 55%, color-mix(in srgb, #a07664 80%, transparent) 100%)"
+      halcyon-sky-day: "linear-gradient(118deg, color-mix(in srgb, #56778f 80%, transparent) 0%, color-mix(in srgb, #7d7390 80%, transparent) 55%, color-mix(in srgb, #a07664 80%, transparent) 100%)"
+      halcyon-sky-evening: "linear-gradient(118deg, color-mix(in srgb, #56778f 80%, transparent) 0%, color-mix(in srgb, #7d7390 80%, transparent) 55%, color-mix(in srgb, #a07664 80%, transparent) 100%)"
+      halcyon-sky-night: "linear-gradient(118deg, color-mix(in srgb, #56778f 80%, transparent) 0%, color-mix(in srgb, #7d7390 80%, transparent) 55%, color-mix(in srgb, #a07664 80%, transparent) 100%)"
+      halcyon-on: "rgba(190, 216, 236, 0.80)"
+      halcyon-on-ink: "#1f3a4d"
+      halcyon-nav-on: "rgba(240, 217, 204, 0.95)"
+      halcyon-nav-on-ink: "#4d3428"
+      halcyon-red: "#a3505a"
+      halcyon-yellow: "#7c6a2e"
+      halcyon-green: "#5a7049"
+      halcyon-orange: "#94604a"
+      halcyon-teal: "#4b7468"
+      halcyon-cyan: "#3f7391"
+      halcyon-purple: "#7a6884"
+      halcyon-chart-green: "#5a7049"
+      halcyon-chart-teal: "#4b7468"
+      halcyon-chart-blue: "#4a7390"
+      halcyon-chart-cyan: "#3f7391"
+      halcyon-chart-yellow: "#7c6a2e"
+      halcyon-chart-orange: "#94604a"
+      halcyon-chart-red: "#a3505a"
+      halcyon-chart-purple: "#7a6884"
+      halcyon-heat: "#b3745b"
+      halcyon-cool: "#608aa9"
+      halcyon-kind-climate: "#f0d9cc"
+      halcyon-kind-fan: "#c9d3c0"
+      halcyon-kind-vacuum: "#dbd3dc"
+      halcyon-kind-media: "#ebd8dc"
+      halcyon-kind-lock: "#f5ebc8"
+      halcyon-kind-ink: "#2b2a28"
+      halcyon-tile-temp: "#8c6350"
+      halcyon-tile-hum: "#4a7390"
+      halcyon-tile-air: "#5f7350"
+      halcyon-tile-power: "#7a6a35"
+      halcyon-tile-sky: "#4d718c"
+      halcyon-tile-sun: "#85693a"
+      halcyon-tile-wind: "#5f7168"
+      halcyon-tile-rain: "#48708f"
+      halcyon-tile-time: "#766a7b"
+      halcyon-tile-net: "#6f695d"
+      halcyon-tile-warn: "#a3505a"
+    dark:
+      # GlassHome-Formel dunkel (.glass in .dark): graphitgraues Glas, dunkler 1-px-Rand,
+      # zarte Lichtkanten (auf wg-host-rim-Stärke angehoben), schräger Schatten außen.
+      halcyon-bg: "#1c1f23"
+      halcyon-bg-2: "#15171a"
+      halcyon-surface: "rgba(62, 66, 72, 0.46)"
+      halcyon-surface-2: "rgba(255, 255, 255, 0.06)"
+      halcyon-surface-3: "rgba(255, 255, 255, 0.11)"
+      halcyon-card-shadow: "-7.66px 6.43px 30px -16px rgba(0, 0, 0, 0.75), inset -0.77px 0.64px 0 rgba(255, 255, 255, 0.16), inset -0.25px 2.8px 5px -3px rgba(255, 255, 255, 0.14), inset 0.25px -2.8px 4px -2px rgba(0, 0, 0, 0.18), inset 0.77px -0.64px 0 rgba(255, 255, 255, 0.10), inset 0 0 0 1px rgba(255, 255, 255, 0.05), inset 0 28px 36px -16px rgba(255, 255, 255, 0.10)"
+      halcyon-tile-shadow: "inset -0.77px 0.64px 0 rgba(255, 255, 255, 0.11), inset -0.25px 2.4px 4px -2px rgba(255, 255, 255, 0.10), inset 0.77px -0.64px 0 rgba(255, 255, 255, 0.11), inset 0 0 0 1px rgba(255, 255, 255, 0.05), inset 0 18px 24px -14px rgba(255, 255, 255, 0.09)"
+      halcyon-button-shadow: "inset -0.77px 0.64px 0 rgba(255, 255, 255, 0.11), inset -0.25px 2.4px 4px -2px rgba(255, 255, 255, 0.10), inset 0.77px -0.64px 0 rgba(255, 255, 255, 0.11), inset 0 0 0 1px rgba(255, 255, 255, 0.05), inset 0 18px 24px -14px rgba(255, 255, 255, 0.09)"
+      card-background-color: "rgba(62, 66, 72, 0.46)"
+      ha-card-background: "radial-gradient(120% 120% at 64% 1.5%, rgba(255, 255, 255, 0.04), transparent 58%), linear-gradient(rgba(62, 66, 72, 0.46), rgba(62, 66, 72, 0.46))"
+      ha-card-border-color: "rgba(20, 22, 25, 0.6)"
+      ha-card-border-width: "1px"
+      halcyon-blur: "0.55"
+      halcyon-text: "#eef1f4"
+      halcyon-text-2: "#cdd3d9"
+      halcyon-muted: "#a3abb3"
+      halcyon-accent: "#f0efeb"
+      halcyon-accent-text: "#faf9f6"
+      halcyon-on-shadow: "inset -0.77px 0.64px 0 rgba(255, 255, 255, 0.22), inset 0.77px -0.64px 0 rgba(255, 255, 255, 0.22), inset 0 0 0 1px rgba(212, 228, 241, 0.45), inset 0 18px 24px -14px rgba(255, 255, 255, 0.12), 0 0 20px -4px rgba(212, 228, 241, 0.40)"
+      halcyon-nav-on-shadow: "inset -0.77px 0.64px 0 rgba(255, 255, 255, 0.22), inset 0.77px -0.64px 0 rgba(255, 255, 255, 0.22), inset 0 0 0 1px rgba(240, 217, 204, 0.45), inset 0 18px 24px -14px rgba(255, 255, 255, 0.12)"
+      halcyon-warn: "#f0a93a"
+      halcyon-warn-text: "#f6c46e"
+      # Pantone-Palette zu Cloud Dancer: Lemon Icing #f5ebc8, Nimbus Cloud #d5d5d7, Raindrops on Roses #ebd8dc, Cloud Dancer #f0efeb,
+      # Ice Melt #d4e4f1, Peach Dust #f0d9cc, Almost Aqua #c9d3c0, Orchid Tint #dbd3dc.
+      # Geräte an = Ice Melt, Menü und Reiter = Peach Dust, Seite = Verlauf der Pastelltöne. Wo Schrift darauf steht, dunklere oder hellere Töne davon.
+      halcyon-page: "radial-gradient(70% 60% at 4% 6%, rgba(212, 228, 241, 0.42) 0%, rgba(212, 228, 241, 0.18) 45%, transparent 100%), radial-gradient(60% 60% at 6% 98%, rgba(219, 211, 220, 0.34) 0%, rgba(219, 211, 220, 0.15) 45%, transparent 100%), radial-gradient(75% 70% at 98% 96%, rgba(240, 217, 204, 0.40) 0%, rgba(240, 217, 204, 0.18) 45%, transparent 100%), radial-gradient(55% 50% at 98% 6%, rgba(201, 211, 192, 0.24) 0%, rgba(201, 211, 192, 0.11) 45%, transparent 100%), #1c1f23"
+      halcyon-sky-morning: "linear-gradient(118deg, color-mix(in srgb, #5f7f97 62%, transparent) 0%, color-mix(in srgb, #7a7089 62%, transparent) 55%, color-mix(in srgb, #96756a 62%, transparent) 100%)"
+      halcyon-sky-day: "linear-gradient(118deg, color-mix(in srgb, #5f7f97 62%, transparent) 0%, color-mix(in srgb, #7a7089 62%, transparent) 55%, color-mix(in srgb, #96756a 62%, transparent) 100%)"
+      halcyon-sky-evening: "linear-gradient(118deg, color-mix(in srgb, #5f7f97 62%, transparent) 0%, color-mix(in srgb, #7a7089 62%, transparent) 55%, color-mix(in srgb, #96756a 62%, transparent) 100%)"
+      halcyon-sky-night: "linear-gradient(118deg, color-mix(in srgb, #5f7f97 62%, transparent) 0%, color-mix(in srgb, #7a7089 62%, transparent) 55%, color-mix(in srgb, #96756a 62%, transparent) 100%)"
+      halcyon-on: "rgba(212, 228, 241, 0.28)"
+      halcyon-on-ink: "#e6f0f8"
+      halcyon-nav-on: "rgba(240, 217, 204, 0.28)"
+      halcyon-nav-on-ink: "#f8e9e0"
+      halcyon-red: "#eab0b8"
+      halcyon-yellow: "#f5ebc8"
+      halcyon-green: "#c9d3c0"
+      halcyon-orange: "#f0c9b4"
+      halcyon-teal: "#b9d3cb"
+      halcyon-cyan: "#a9cbe4"
+      halcyon-purple: "#d3c3d8"
+      halcyon-chart-green: "#c9d3c0"
+      halcyon-chart-teal: "#b9d3cb"
+      halcyon-chart-blue: "#d4e4f1"
+      halcyon-chart-cyan: "#a9cbe4"
+      halcyon-chart-yellow: "#f5ebc8"
+      halcyon-chart-orange: "#f0c9b4"
+      halcyon-chart-red: "#eab0b8"
+      halcyon-chart-purple: "#d3c3d8"
+      halcyon-heat: "#f0c9b4"
+      halcyon-cool: "#a9cbe4"
+      halcyon-kind-climate: "rgba(240, 217, 204, 0.30)"
+      halcyon-kind-fan: "rgba(201, 211, 192, 0.30)"
+      halcyon-kind-vacuum: "rgba(219, 211, 220, 0.30)"
+      halcyon-kind-media: "rgba(235, 216, 220, 0.30)"
+      halcyon-kind-lock: "rgba(245, 235, 200, 0.30)"
+      halcyon-kind-ink: "#f8f6f2"
+      halcyon-tile-temp: "#8c6350"
+      halcyon-tile-hum: "#4a7390"
+      halcyon-tile-air: "#5f7350"
+      halcyon-tile-power: "#7a6a35"
+      halcyon-tile-sky: "#4d718c"
+      halcyon-tile-sun: "#85693a"
+      halcyon-tile-wind: "#5f7168"
+      halcyon-tile-rain: "#48708f"
+      halcyon-tile-time: "#766a7b"
+      halcyon-tile-net: "#6f695d"
+      halcyon-tile-warn: "#a3505a"
+
+# Akzentfarbe: Peach Fuzz (13-1023), am Bildschirm etwa #febe98. Hell: gleicher Farbton, dunkler, damit Schrift lesbar bleibt.
+Halcyon Peach Fuzz:
+  halcyon-author: Coasting24
+  halcyon-extends: Glass
+  # Begrüßung (und gezeichneter Himmel) in der Akzentfarbe, halb durchsichtig, ohne Sonne/Mond
+  halcyon-sky-morning: "linear-gradient(165deg, color-mix(in srgb, color-mix(in srgb, var(--halcyon-accent) 38%, #ffffff) 50%, transparent) 0%, color-mix(in srgb, color-mix(in srgb, var(--halcyon-accent) 68%, #ffffff) 50%, transparent) 50%, color-mix(in srgb, color-mix(in srgb, var(--halcyon-accent) 92%, #ffffff) 50%, transparent) 100%)"
+  halcyon-sky-day: "linear-gradient(165deg, color-mix(in srgb, color-mix(in srgb, var(--halcyon-accent) 38%, #ffffff) 50%, transparent) 0%, color-mix(in srgb, color-mix(in srgb, var(--halcyon-accent) 68%, #ffffff) 50%, transparent) 50%, color-mix(in srgb, color-mix(in srgb, var(--halcyon-accent) 92%, #ffffff) 50%, transparent) 100%)"
+  halcyon-sky-evening: "linear-gradient(165deg, color-mix(in srgb, color-mix(in srgb, var(--halcyon-accent) 38%, #ffffff) 50%, transparent) 0%, color-mix(in srgb, color-mix(in srgb, var(--halcyon-accent) 68%, #ffffff) 50%, transparent) 50%, color-mix(in srgb, color-mix(in srgb, var(--halcyon-accent) 92%, #ffffff) 50%, transparent) 100%)"
+  halcyon-sky-night: "linear-gradient(165deg, color-mix(in srgb, color-mix(in srgb, var(--halcyon-accent) 38%, #ffffff) 50%, transparent) 0%, color-mix(in srgb, color-mix(in srgb, var(--halcyon-accent) 68%, #ffffff) 50%, transparent) 50%, color-mix(in srgb, color-mix(in srgb, var(--halcyon-accent) 92%, #ffffff) 50%, transparent) 100%)"
+  halcyon-sky-orb: "none"
+  # Player: Cover dezenter, Abdunklung leichter. Offline-Geräte mit dem Rand der Karten
+  halcyon-media-blur: "0.35"
+  halcyon-media-shade: "rgba(0, 0, 0, 0.38)"
+  halcyon-offline-line: "var(--ha-card-border-color)"
+  # Vorhersage ohne eigene Box
+  halcyon-sky-panel: "transparent"
+  halcyon-sky-line: "transparent"
+  halcyon-font: '"Figtree", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif'
+  halcyon-font-display: '"Figtree", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif'
+  halcyon-num-font: '"Figtree", -apple-system, BlinkMacSystemFont, sans-serif'
+  halcyon-round: "1.35"
+  halcyon-blur: "2.2"
+  modes:
+    light:
+      # GlassHome-Formel (.glass): 1-px-Rand, je eine feine Lichtkante
+      # an Licht- und Gegenseite, weicher Schein oben innen, leichter Schatten unten innen,
+      # Glanz oben rechts, schräger Schatten außen nach links unten, Blur ~23 px.
+      halcyon-bg: "#f4f4f4"
+      halcyon-bg-2: "#ebebeb"
+      halcyon-surface: "rgba(232, 234, 237, 0.55)"
+      halcyon-surface-2: "rgba(255, 255, 255, 0.40)"
+      halcyon-surface-3: "rgba(255, 255, 255, 0.60)"
+      halcyon-card-shadow: "-7.66px 6.43px 30px -16px rgba(0,0,0,0.52), inset -0.77px 0.64px 0 rgba(255,255,255,0.325), inset -0.25px 2.8px 5px -3px rgba(255,255,255,0.0975), inset 0.25px -2.8px 4px -2px rgba(0,0,0,0.0234), inset 0.77px -0.64px 0 rgba(255,255,255,0.325), inset 0 28px 36px -16px rgba(255,255,255,0.51)"
+      halcyon-tile-shadow: "inset -0.766px 0.6428px 0 rgba(255, 255, 255, 0.325), inset -0.2464px 2.8176px 5px -3px rgba(255, 255, 255, 0.0975), inset 0.2464px -2.8176px 4px -2px rgba(0, 0, 0, 0.0234), inset 0.766px -0.6428px 0 rgba(255, 255, 255, 0.325), inset 0 0 0 1px rgba(219, 219, 219, 0.6), inset 0 28px 36px -16px rgba(255, 255, 255, 0.51)"
+      halcyon-button-shadow: "inset -0.766px 0.6428px 0 rgba(255, 255, 255, 0.325), inset -0.2464px 2.8176px 5px -3px rgba(255, 255, 255, 0.0975), inset 0.2464px -2.8176px 4px -2px rgba(0, 0, 0, 0.0234), inset 0.766px -0.6428px 0 rgba(255, 255, 255, 0.325), inset 0 0 0 1px rgba(219, 219, 219, 0.6), inset 0 28px 36px -16px rgba(255, 255, 255, 0.51)"
+      card-background-color: "rgba(232, 234, 237, 0.55)"
+      ha-card-background: "radial-gradient(120% 120% at 64% 1.5%, rgba(255, 255, 255, 0.10), transparent 58%), linear-gradient(rgba(232, 234, 237, 0.55), rgba(232, 234, 237, 0.55))"
+      ha-card-border-color: "rgba(219, 219, 219, 0.6)"
+      ha-card-border-width: "1px"
+      halcyon-blur: "0.55"
+      halcyon-text: "#16191d"
+      halcyon-text-2: "#3a4148"
+      halcyon-accent: "#a5532c"
+      halcyon-accent-text: "#7d3d1f"
+      halcyon-on-shadow: "inset -0.766px 0.6428px 0 rgba(255, 255, 255, 0.325), inset -0.2464px 2.8176px 5px -3px rgba(255, 255, 255, 0.0975), inset 0.2464px -2.8176px 4px -2px rgba(0, 0, 0, 0.0234), inset 0.766px -0.6428px 0 rgba(255, 255, 255, 0.325), inset 0 0 0 1px rgba(219, 219, 219, 0.6), inset 0 28px 36px -16px rgba(255, 255, 255, 0.51)"
+      halcyon-nav-on-shadow: "inset -0.766px 0.6428px 0 rgba(255, 255, 255, 0.325), inset -0.2464px 2.8176px 5px -3px rgba(255, 255, 255, 0.0975), inset 0.2464px -2.8176px 4px -2px rgba(0, 0, 0, 0.0234), inset 0.766px -0.6428px 0 rgba(255, 255, 255, 0.325), inset 0 0 0 1px rgba(219, 219, 219, 0.6), inset 0 28px 36px -16px rgba(255, 255, 255, 0.51)"
+      halcyon-badge-ink: "#ffffff"
+      halcyon-warn: "#e0892a"
+      halcyon-warn-text: "#7a4800"
+      # Pantone „Peach Plethora“, Werte aus dem Bild der Palette: #f2e9dc, #febe98 (Peach Fuzz), #dcbc9e, #f0cfba, #fb9a84, #f97373, #de8386, #ffb1a5.
+      # Geräte an = Peach Fuzz, Menü und Reiter = Rosé, Seite = Verlauf von Creme über Pfirsich zu Rosé. Wo Schrift darauf steht, dunklere oder hellere Töne davon.
+      # Grün, Türkis und Blau kommen in der Palette nicht vor: gedämpfte Ergänzung, damit Status und Kühlen erkennbar bleiben.
+      halcyon-page: "radial-gradient(60% 55% at 50% 42%, rgba(255,255,255,0.55) 0%, rgba(255,255,255,0) 100%), linear-gradient(152deg, #f2e9dc 0%, #f0cfba 28%, #febe98 52%, #ffb1a5 76%, #de8386 100%)"
+      halcyon-sky-morning: "linear-gradient(118deg, color-mix(in srgb, #b5633a 78%, transparent) 0%, color-mix(in srgb, #c05a50 78%, transparent) 55%, color-mix(in srgb, #a9545c 78%, transparent) 100%)"
+      halcyon-sky-day: "linear-gradient(118deg, color-mix(in srgb, #b5633a 78%, transparent) 0%, color-mix(in srgb, #c05a50 78%, transparent) 55%, color-mix(in srgb, #a9545c 78%, transparent) 100%)"
+      halcyon-sky-evening: "linear-gradient(118deg, color-mix(in srgb, #b5633a 78%, transparent) 0%, color-mix(in srgb, #c05a50 78%, transparent) 55%, color-mix(in srgb, #a9545c 78%, transparent) 100%)"
+      halcyon-sky-night: "linear-gradient(118deg, color-mix(in srgb, #b5633a 78%, transparent) 0%, color-mix(in srgb, #c05a50 78%, transparent) 55%, color-mix(in srgb, #a9545c 78%, transparent) 100%)"
+      halcyon-on: "rgba(254, 190, 152, 0.62)"
+      halcyon-on-ink: "#4f2512"
+      halcyon-nav-on: "rgba(255, 177, 165, 0.62)"
+      halcyon-nav-on-ink: "#54211d"
+      halcyon-red: "#b8434a"
+      halcyon-yellow: "#8a6430"
+      halcyon-green: "#66713f"
+      halcyon-orange: "#a5532c"
+      halcyon-teal: "#4f7468"
+      halcyon-cyan: "#4f7389"
+      halcyon-purple: "#97565f"
+      halcyon-chart-green: "#66713f"
+      halcyon-chart-teal: "#4f7468"
+      halcyon-chart-blue: "#a5532c"
+      halcyon-chart-cyan: "#4f7389"
+      halcyon-chart-yellow: "#8a6430"
+      halcyon-chart-orange: "#a5532c"
+      halcyon-chart-red: "#b8434a"
+      halcyon-chart-purple: "#97565f"
+      halcyon-heat: "#d66255"
+      halcyon-cool: "#688999"
+      halcyon-kind-climate: "#fb9a84"
+      halcyon-kind-fan: "#f2e9dc"
+      halcyon-kind-vacuum: "#dcbc9e"
+      halcyon-kind-media: "#e59a9b"
+      halcyon-kind-lock: "#f0cfba"
+      halcyon-kind-ink: "#3a1c14"
+      halcyon-tile-temp: "#b0503f"
+      halcyon-tile-hum: "#5f7480"
+      halcyon-tile-air: "#6b7048"
+      halcyon-tile-power: "#8a6234"
+      halcyon-tile-sky: "#647383"
+      halcyon-tile-sun: "#99602c"
+      halcyon-tile-wind: "#66736a"
+      halcyon-tile-rain: "#577387"
+      halcyon-tile-time: "#8a6462"
+      halcyon-tile-net: "#a5532c"
+      halcyon-tile-warn: "#b8434a"
+    dark:
+      # GlassHome-Formel dunkel (.glass in .dark): graphitgraues Glas, dunkler 1-px-Rand,
+      # zarte Lichtkanten (auf wg-host-rim-Stärke angehoben), schräger Schatten außen.
+      halcyon-bg: "#1c1f23"
+      halcyon-bg-2: "#15171a"
+      halcyon-surface: "rgba(62, 66, 72, 0.46)"
+      halcyon-surface-2: "rgba(255, 255, 255, 0.06)"
+      halcyon-surface-3: "rgba(255, 255, 255, 0.11)"
+      halcyon-card-shadow: "-7.66px 6.43px 30px -16px rgba(0, 0, 0, 0.75), inset -0.77px 0.64px 0 rgba(255, 255, 255, 0.16), inset -0.25px 2.8px 5px -3px rgba(255, 255, 255, 0.14), inset 0.25px -2.8px 4px -2px rgba(0, 0, 0, 0.18), inset 0.77px -0.64px 0 rgba(255, 255, 255, 0.10), inset 0 0 0 1px rgba(255, 255, 255, 0.05), inset 0 28px 36px -16px rgba(255, 255, 255, 0.10)"
+      halcyon-tile-shadow: "inset -0.77px 0.64px 0 rgba(255, 255, 255, 0.11), inset -0.25px 2.4px 4px -2px rgba(255, 255, 255, 0.10), inset 0.77px -0.64px 0 rgba(255, 255, 255, 0.11), inset 0 0 0 1px rgba(255, 255, 255, 0.05), inset 0 18px 24px -14px rgba(255, 255, 255, 0.09)"
+      halcyon-button-shadow: "inset -0.77px 0.64px 0 rgba(255, 255, 255, 0.11), inset -0.25px 2.4px 4px -2px rgba(255, 255, 255, 0.10), inset 0.77px -0.64px 0 rgba(255, 255, 255, 0.11), inset 0 0 0 1px rgba(255, 255, 255, 0.05), inset 0 18px 24px -14px rgba(255, 255, 255, 0.09)"
+      card-background-color: "rgba(62, 66, 72, 0.46)"
+      ha-card-background: "radial-gradient(120% 120% at 64% 1.5%, rgba(255, 255, 255, 0.04), transparent 58%), linear-gradient(rgba(62, 66, 72, 0.46), rgba(62, 66, 72, 0.46))"
+      ha-card-border-color: "rgba(20, 22, 25, 0.6)"
+      ha-card-border-width: "1px"
+      halcyon-blur: "0.55"
+      halcyon-text: "#eef1f4"
+      halcyon-text-2: "#cdd3d9"
+      halcyon-muted: "#a3abb3"
+      halcyon-accent: "#febe98"
+      halcyon-accent-text: "#ffe0cf"
+      halcyon-on-shadow: "inset -0.77px 0.64px 0 rgba(255, 255, 255, 0.22), inset 0.77px -0.64px 0 rgba(255, 255, 255, 0.22), inset 0 0 0 1px rgba(254, 190, 152, 0.45), inset 0 18px 24px -14px rgba(255, 255, 255, 0.12), 0 0 20px -4px rgba(254, 190, 152, 0.40)"
+      halcyon-nav-on-shadow: "inset -0.77px 0.64px 0 rgba(255, 255, 255, 0.22), inset 0.77px -0.64px 0 rgba(255, 255, 255, 0.22), inset 0 0 0 1px rgba(222, 131, 134, 0.45), inset 0 18px 24px -14px rgba(255, 255, 255, 0.12)"
+      halcyon-warn: "#f0a93a"
+      halcyon-warn-text: "#f6c46e"
+      # Pantone „Peach Plethora“, Werte aus dem Bild der Palette: #f2e9dc, #febe98 (Peach Fuzz), #dcbc9e, #f0cfba, #fb9a84, #f97373, #de8386, #ffb1a5.
+      # Geräte an = Peach Fuzz, Menü und Reiter = Rosé, Seite = Verlauf von Creme über Pfirsich zu Rosé. Wo Schrift darauf steht, dunklere oder hellere Töne davon.
+      # Grün, Türkis und Blau kommen in der Palette nicht vor: gedämpfte Ergänzung, damit Status und Kühlen erkennbar bleiben.
+      halcyon-page: "radial-gradient(70% 60% at 4% 6%, rgba(254, 190, 152, 0.42) 0%, rgba(254, 190, 152, 0.18) 45%, transparent 100%), radial-gradient(60% 60% at 6% 98%, rgba(220, 188, 158, 0.34) 0%, rgba(220, 188, 158, 0.15) 45%, transparent 100%), radial-gradient(75% 70% at 98% 96%, rgba(222, 131, 134, 0.40) 0%, rgba(222, 131, 134, 0.18) 45%, transparent 100%), radial-gradient(55% 50% at 98% 6%, rgba(249, 115, 115, 0.24) 0%, rgba(249, 115, 115, 0.11) 45%, transparent 100%), #1c1f23"
+      halcyon-sky-morning: "linear-gradient(118deg, color-mix(in srgb, #a8623f 66%, transparent) 0%, color-mix(in srgb, #a85850 66%, transparent) 55%, color-mix(in srgb, #94505a 66%, transparent) 100%)"
+      halcyon-sky-day: "linear-gradient(118deg, color-mix(in srgb, #a8623f 66%, transparent) 0%, color-mix(in srgb, #a85850 66%, transparent) 55%, color-mix(in srgb, #94505a 66%, transparent) 100%)"
+      halcyon-sky-evening: "linear-gradient(118deg, color-mix(in srgb, #a8623f 66%, transparent) 0%, color-mix(in srgb, #a85850 66%, transparent) 55%, color-mix(in srgb, #94505a 66%, transparent) 100%)"
+      halcyon-sky-night: "linear-gradient(118deg, color-mix(in srgb, #a8623f 66%, transparent) 0%, color-mix(in srgb, #a85850 66%, transparent) 55%, color-mix(in srgb, #94505a 66%, transparent) 100%)"
+      halcyon-on: "rgba(254, 190, 152, 0.30)"
+      halcyon-on-ink: "#ffe0cf"
+      halcyon-nav-on: "rgba(222, 131, 134, 0.38)"
+      halcyon-nav-on-ink: "#ffe1de"
+      halcyon-red: "#fb8f8f"
+      halcyon-yellow: "#ecd0a0"
+      halcyon-green: "#c3cc9a"
+      halcyon-orange: "#fb9a84"
+      halcyon-teal: "#a9cdbf"
+      halcyon-cyan: "#a3c4d6"
+      halcyon-purple: "#eda3a6"
+      halcyon-chart-green: "#c3cc9a"
+      halcyon-chart-teal: "#a9cdbf"
+      halcyon-chart-blue: "#febe98"
+      halcyon-chart-cyan: "#a3c4d6"
+      halcyon-chart-yellow: "#ecd0a0"
+      halcyon-chart-orange: "#fb9a84"
+      halcyon-chart-red: "#fb8f8f"
+      halcyon-chart-purple: "#eda3a6"
+      halcyon-heat: "#fb9a84"
+      halcyon-cool: "#a3c4d6"
+      halcyon-kind-climate: "rgba(251, 154, 132, 0.34)"
+      halcyon-kind-fan: "rgba(242, 233, 220, 0.34)"
+      halcyon-kind-vacuum: "rgba(220, 188, 158, 0.34)"
+      halcyon-kind-media: "rgba(222, 131, 134, 0.34)"
+      halcyon-kind-lock: "rgba(240, 207, 186, 0.34)"
+      halcyon-kind-ink: "#fff1ea"
+      halcyon-tile-temp: "#b0503f"
+      halcyon-tile-hum: "#5f7480"
+      halcyon-tile-air: "#6b7048"
+      halcyon-tile-power: "#8a6234"
+      halcyon-tile-sky: "#647383"
+      halcyon-tile-sun: "#99602c"
+      halcyon-tile-wind: "#66736a"
+      halcyon-tile-rain: "#577387"
+      halcyon-tile-time: "#8a6462"
+      halcyon-tile-net: "#a5532c"
+      halcyon-tile-warn: "#b8434a"
