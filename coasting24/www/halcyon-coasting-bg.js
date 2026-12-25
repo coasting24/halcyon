@@ -240,6 +240,24 @@ setInterval(c24Band, 2000);
 c24Band();
 // Geräte-Karte: Einträge mit all_rooms: true (z. B. der Filter „Aktive“) auf jedem Raum-Tab zeigen.
 // Halcyon filtert Tabs streng nach Raum; hier bekommt der Eintrag den Raum des gerade gewählten Tabs.
+// Zustände wie "on/off" statt "Ein/Aus": Home Assistant lädt seine Übersetzungen nach, und Halcyon zeichnet
+// danach nicht neu, weil sich kein Zustand geändert hat. Neue Formatierer erzwingen darum einmal ein Neuzeichnen.
+customElements.whenDefined("halcyon-devices-card").then(() => {
+  let P = customElements.get("halcyon-devices-card").prototype;
+  while (P && !(Object.hasOwn(P, "_paint") && Object.hasOwn(P, "hass"))) P = Object.getPrototypeOf(P);
+  if (!P || P.__c24Format) return;
+  P.__c24Format = true;
+  const paint = P._paint;
+  P._paint = function (...a) {
+    const f = this._h?.formatEntityState;
+    if (f && f !== this.__c24f) {
+      if (this._sig != null) this._sig = "c24";
+      this.__c24f = f;
+    }
+    return paint.apply(this, a);
+  };
+});
+
 customElements.whenDefined("halcyon-devices-card").then(() => {
   const K = customElements.get("halcyon-devices-card");
   const orig = K.prototype._list;
