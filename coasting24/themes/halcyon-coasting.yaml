@@ -12,7 +12,6 @@ Halcyon Teal Coasting24:
   halcyon-media-shade: "rgba(0, 0, 0, 0.4)"
   halcyon-button-shadow: "var(--halcyon-tile-shadow)"
   halcyon-offline-line: "var(--ha-card-border-color)"
-  halcyon-author: Coasting24
   # Begrüßung (und gezeichneter Himmel) in der Akzentfarbe, halb durchsichtig, ohne Sonne/Mond
   halcyon-sky-morning: "linear-gradient(165deg, color-mix(in srgb, color-mix(in srgb, var(--halcyon-accent) 38%, #ffffff) 50%, transparent) 0%, color-mix(in srgb, color-mix(in srgb, var(--halcyon-accent) 68%, #ffffff) 50%, transparent) 50%, color-mix(in srgb, color-mix(in srgb, var(--halcyon-accent) 92%, #ffffff) 50%, transparent) 100%)"
   halcyon-sky-day: "linear-gradient(165deg, color-mix(in srgb, color-mix(in srgb, var(--halcyon-accent) 38%, #ffffff) 50%, transparent) 0%, color-mix(in srgb, color-mix(in srgb, var(--halcyon-accent) 68%, #ffffff) 50%, transparent) 50%, color-mix(in srgb, color-mix(in srgb, var(--halcyon-accent) 92%, #ffffff) 50%, transparent) 100%)"
