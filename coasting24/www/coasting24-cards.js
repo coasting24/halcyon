@@ -128,7 +128,7 @@
   const POPUP_CSS = Object.entries(LIGHT).map(([c, n]) => `[style*="color:${c}"] { color:${mixed(c, n)} !important; } [style*="--c:${c}"] { --c:${mixed(c, n)} !important; }`).join("\n")
     + `\n.sw-d em { color:${mixed("#6fd3ff", 42)} !important; }\n${ICONS_CSS}`;
 
-  const MASK = "linear-gradient(180deg, #000 0%, #000 34%, rgba(0,0,0,.55) 58%, rgba(0,0,0,.18) 78%, transparent 100%), linear-gradient(90deg, transparent 0, #000 6%, #000 94%, transparent 100%)";
+  const MASK = "linear-gradient(180deg, #000 0%, #000 34%, rgba(0,0,0,.55) 58%, rgba(0,0,0,.18) 78%, transparent 97%), linear-gradient(90deg, transparent 0, #000 6%, #000 94%, transparent 100%)";
   const still = matchMedia("(prefers-reduced-motion: reduce)"), cards = new Set();
   const LABELS = { band: "Film behind the whole dashboard" }, HELP = { band: "Off: the film stays in the card. The first weather card on a page gets the film." };
   class Coasting24Weather extends Weather {
