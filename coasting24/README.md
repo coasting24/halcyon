@@ -6,7 +6,7 @@ Eigene Ergänzungen zu Halcyon, getrennt vom Original-Code, damit der Fork sich 
 | --- | --- |
 | `translations/de.json` | Vollständige deutsche Übersetzung aller Kartentexte |
 | `themes/` | Glas-Themes im GlassHome-Stil: Teal, Sage, Lavender, Amber, Blue |
-| `www/halcyon-coasting-bg.js` | Modul für Seitenhintergrund, Karten-Glas, Theme-Menü und den Filter auf allen Raum-Tabs |
+| `www/halcyon-coasting-bg.js` | Modul für das, was ein Theme allein nicht kann: Hintergrundbild, Wetterband, Wettersymbole, Feinschliff einzelner Karten und den Filter auf allen Raum-Tabs |
 
 ## Deutsche Übersetzung
 
@@ -15,7 +15,7 @@ Eigene Ergänzungen zu Halcyon, getrennt vom Original-Code, damit der Fork sich 
 ## Themes
 
 1. Beide Dateien aus `themes/` in den Theme-Ordner von Home Assistant legen und die Themes neu laden.
-2. Das Modul einbinden, und zwar früh über `configuration.yaml`, sonst blitzt beim Laden kurz der Standard-Look auf:
+2. Optional das Modul einbinden, und zwar früh über `configuration.yaml`, sonst blitzt beim Laden kurz der Standard-Look auf. Ohne Modul bleiben Farben, Glas, Begrüßung und Vorhersage wie im Theme, es fehlen Hintergrundbild, Wetterband und eigene Wettersymbole:
 
    ```yaml
    frontend:
@@ -25,18 +25,19 @@ Eigene Ergänzungen zu Halcyon, getrennt vom Original-Code, damit der Fork sich 
    ```
 
    `www/halcyon-coasting-bg.js` nach `<config>/www/` kopieren und HA neu starten. Nach jeder Änderung am Modul die Zahl hinter `?v=` erhöhen.
-3. Im Theme-Menü von Halcyon erscheinen die Varianten mit ihrem Farbnamen und darunter klein „Coasting24“.
+3. Im Theme-Menü von Halcyon erscheinen die Varianten als Farbkacheln, mit „Coasting24“ als Autor im Hinweistext.
 
 Die Themes erwarten Hintergrundbilder unter `/local/halcyon-bg.webp` und `/local/halcyon-bg-<farbe>.webp` (sage, lavender, amber, blue). Die Bilder liegen nicht im Repo; ohne sie bleibt der Verlauf ohne Foto.
 
 Schalter in den Themes:
 
 - `coasting24: "on"`: schaltet das Modul für dieses Theme ein. Andere Themes bleiben unberührt.
-- `coasting24-snow: "off"`: eine Schneehaube auf den Karten (Versuch, standardmäßig aus).
+- `coasting24-wxband: "on"`: der Wetterfilm läuft als breites Band hinter dem Dashboard, die Wetterkarte wird durchsichtig.
+- `coasting24-wxicons: "on"`: gezeichnete Wettersymbole statt der einfarbigen.
 
 ## Filter auf allen Raum-Tabs der Geräte-Karte
 
-Das Modul versteht in der Geräte-Karte die Option `all_rooms: true` pro Eintrag. Ein solcher Eintrag erscheint auf jedem Raum-Tab: auf „Alle“ als erster, auf einem Raum als letzter, damit sich die Reihenfolge der Tabs nicht verschiebt.
+Das Modul versteht in der Geräte-Karte die Option `all_rooms: true` pro Eintrag. Ein solcher Eintrag erscheint auf jedem Raum-Tab: immer vor den Geräten des Tabs, damit er nicht unter die Zeilenbegrenzung fällt. Die Reihenfolge der Tabs bleibt gleich.
 
 So entsteht ein Schalter „Aktive“, der nur eingeschaltete Geräte zeigt (`input_boolean.nur_aktive_gerate` vorher als Helfer anlegen):
 
@@ -74,6 +75,16 @@ css: >-
   .head > .muted { display: none; }
 ```
 
-Das CSS setzt den Schalter als Pille rechts neben die Raum-Tabs.
+Das CSS setzt den Schalter als Pille rechts neben die Raum-Tabs. Bei `style: large` sind die Kacheln anders aufgebaut, dort zusätzlich:
 
-Getestet mit Halcyon 1.9.0 und Home Assistant 2026.12.
+```css
+.tog.k-input_boolean .dt { position: absolute; inset: 0; margin: 0; opacity: 1; }
+.tog.k-input_boolean .bubble { pointer-events: none; }
+.tog.k-input_boolean .sw { position: absolute; inset: 0; width: 100%; height: 100%; background: transparent; box-shadow: none; border-radius: 999px; }
+.tog.k-input_boolean .sw i { display: none; }
+.tog.k-input_boolean .dm { pointer-events: none; position: absolute; inset: 0; padding: 0 0 0 40px; justify-content: center; }
+.tog.k-input_boolean .dn { font-size: 13px; margin: 0; }
+.tog.k-input_boolean .ds { display: none; }
+```
+
+Getestet mit Halcyon 1.13.1 und Home Assistant 2026.12.

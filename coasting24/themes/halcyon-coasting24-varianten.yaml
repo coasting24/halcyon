@@ -3,10 +3,19 @@
 
 Halcyon Sage Coasting24:
   coasting24: "on"
-  coasting24-snow: "off"
   coasting24-wxband: "on"
   coasting24-wxicons: "on"
   halcyon-extends: Glass
+  halcyon-author: Coasting24
+  # Begrüßung (und gezeichneter Himmel) in der Akzentfarbe, halb durchsichtig, ohne Sonne/Mond
+  halcyon-sky-morning: "linear-gradient(165deg, color-mix(in srgb, color-mix(in srgb, var(--halcyon-accent) 38%, #ffffff) 50%, transparent) 0%, color-mix(in srgb, color-mix(in srgb, var(--halcyon-accent) 68%, #ffffff) 50%, transparent) 50%, color-mix(in srgb, color-mix(in srgb, var(--halcyon-accent) 92%, #ffffff) 50%, transparent) 100%)"
+  halcyon-sky-day: "linear-gradient(165deg, color-mix(in srgb, color-mix(in srgb, var(--halcyon-accent) 38%, #ffffff) 50%, transparent) 0%, color-mix(in srgb, color-mix(in srgb, var(--halcyon-accent) 68%, #ffffff) 50%, transparent) 50%, color-mix(in srgb, color-mix(in srgb, var(--halcyon-accent) 92%, #ffffff) 50%, transparent) 100%)"
+  halcyon-sky-evening: "linear-gradient(165deg, color-mix(in srgb, color-mix(in srgb, var(--halcyon-accent) 38%, #ffffff) 50%, transparent) 0%, color-mix(in srgb, color-mix(in srgb, var(--halcyon-accent) 68%, #ffffff) 50%, transparent) 50%, color-mix(in srgb, color-mix(in srgb, var(--halcyon-accent) 92%, #ffffff) 50%, transparent) 100%)"
+  halcyon-sky-night: "linear-gradient(165deg, color-mix(in srgb, color-mix(in srgb, var(--halcyon-accent) 38%, #ffffff) 50%, transparent) 0%, color-mix(in srgb, color-mix(in srgb, var(--halcyon-accent) 68%, #ffffff) 50%, transparent) 50%, color-mix(in srgb, color-mix(in srgb, var(--halcyon-accent) 92%, #ffffff) 50%, transparent) 100%)"
+  halcyon-sky-orb: "none"
+  # Vorhersage ohne eigene Box
+  halcyon-sky-panel: "transparent"
+  halcyon-sky-line: "transparent"
   halcyon-font: '"Figtree", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif'
   halcyon-font-display: '"Figtree", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif'
   halcyon-num-font: '"Figtree", -apple-system, BlinkMacSystemFont, sans-serif'
@@ -87,10 +96,19 @@ Halcyon Sage Coasting24:
 
 Halcyon Lavender Coasting24:
   coasting24: "on"
-  coasting24-snow: "off"
   coasting24-wxband: "on"
   coasting24-wxicons: "on"
   halcyon-extends: Glass
+  halcyon-author: Coasting24
+  # Begrüßung (und gezeichneter Himmel) in der Akzentfarbe, halb durchsichtig, ohne Sonne/Mond
+  halcyon-sky-morning: "linear-gradient(165deg, color-mix(in srgb, color-mix(in srgb, var(--halcyon-accent) 38%, #ffffff) 50%, transparent) 0%, color-mix(in srgb, color-mix(in srgb, var(--halcyon-accent) 68%, #ffffff) 50%, transparent) 50%, color-mix(in srgb, color-mix(in srgb, var(--halcyon-accent) 92%, #ffffff) 50%, transparent) 100%)"
+  halcyon-sky-day: "linear-gradient(165deg, color-mix(in srgb, color-mix(in srgb, var(--halcyon-accent) 38%, #ffffff) 50%, transparent) 0%, color-mix(in srgb, color-mix(in srgb, var(--halcyon-accent) 68%, #ffffff) 50%, transparent) 50%, color-mix(in srgb, color-mix(in srgb, var(--halcyon-accent) 92%, #ffffff) 50%, transparent) 100%)"
+  halcyon-sky-evening: "linear-gradient(165deg, color-mix(in srgb, color-mix(in srgb, var(--halcyon-accent) 38%, #ffffff) 50%, transparent) 0%, color-mix(in srgb, color-mix(in srgb, var(--halcyon-accent) 68%, #ffffff) 50%, transparent) 50%, color-mix(in srgb, color-mix(in srgb, var(--halcyon-accent) 92%, #ffffff) 50%, transparent) 100%)"
+  halcyon-sky-night: "linear-gradient(165deg, color-mix(in srgb, color-mix(in srgb, var(--halcyon-accent) 38%, #ffffff) 50%, transparent) 0%, color-mix(in srgb, color-mix(in srgb, var(--halcyon-accent) 68%, #ffffff) 50%, transparent) 50%, color-mix(in srgb, color-mix(in srgb, var(--halcyon-accent) 92%, #ffffff) 50%, transparent) 100%)"
+  halcyon-sky-orb: "none"
+  # Vorhersage ohne eigene Box
+  halcyon-sky-panel: "transparent"
+  halcyon-sky-line: "transparent"
   halcyon-font: '"Figtree", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif'
   halcyon-font-display: '"Figtree", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif'
   halcyon-num-font: '"Figtree", -apple-system, BlinkMacSystemFont, sans-serif'
@@ -171,10 +189,19 @@ Halcyon Lavender Coasting24:
 
 Halcyon Amber Coasting24:
   coasting24: "on"
-  coasting24-snow: "off"
   coasting24-wxband: "on"
   coasting24-wxicons: "on"
   halcyon-extends: Glass
+  halcyon-author: Coasting24
+  # Begrüßung (und gezeichneter Himmel) in der Akzentfarbe, halb durchsichtig, ohne Sonne/Mond
+  halcyon-sky-morning: "linear-gradient(165deg, color-mix(in srgb, color-mix(in srgb, var(--halcyon-accent) 38%, #ffffff) 50%, transparent) 0%, color-mix(in srgb, color-mix(in srgb, var(--halcyon-accent) 68%, #ffffff) 50%, transparent) 50%, color-mix(in srgb, color-mix(in srgb, var(--halcyon-accent) 92%, #ffffff) 50%, transparent) 100%)"
+  halcyon-sky-day: "linear-gradient(165deg, color-mix(in srgb, color-mix(in srgb, var(--halcyon-accent) 38%, #ffffff) 50%, transparent) 0%, color-mix(in srgb, color-mix(in srgb, var(--halcyon-accent) 68%, #ffffff) 50%, transparent) 50%, color-mix(in srgb, color-mix(in srgb, var(--halcyon-accent) 92%, #ffffff) 50%, transparent) 100%)"
+  halcyon-sky-evening: "linear-gradient(165deg, color-mix(in srgb, color-mix(in srgb, var(--halcyon-accent) 38%, #ffffff) 50%, transparent) 0%, color-mix(in srgb, color-mix(in srgb, var(--halcyon-accent) 68%, #ffffff) 50%, transparent) 50%, color-mix(in srgb, color-mix(in srgb, var(--halcyon-accent) 92%, #ffffff) 50%, transparent) 100%)"
+  halcyon-sky-night: "linear-gradient(165deg, color-mix(in srgb, color-mix(in srgb, var(--halcyon-accent) 38%, #ffffff) 50%, transparent) 0%, color-mix(in srgb, color-mix(in srgb, var(--halcyon-accent) 68%, #ffffff) 50%, transparent) 50%, color-mix(in srgb, color-mix(in srgb, var(--halcyon-accent) 92%, #ffffff) 50%, transparent) 100%)"
+  halcyon-sky-orb: "none"
+  # Vorhersage ohne eigene Box
+  halcyon-sky-panel: "transparent"
+  halcyon-sky-line: "transparent"
   halcyon-font: '"Figtree", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif'
   halcyon-font-display: '"Figtree", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif'
   halcyon-num-font: '"Figtree", -apple-system, BlinkMacSystemFont, sans-serif'
@@ -255,10 +282,19 @@ Halcyon Amber Coasting24:
 
 Halcyon Blue Coasting24:
   coasting24: "on"
-  coasting24-snow: "off"
   coasting24-wxband: "on"
   coasting24-wxicons: "on"
   halcyon-extends: Glass
+  halcyon-author: Coasting24
+  # Begrüßung (und gezeichneter Himmel) in der Akzentfarbe, halb durchsichtig, ohne Sonne/Mond
+  halcyon-sky-morning: "linear-gradient(165deg, color-mix(in srgb, color-mix(in srgb, var(--halcyon-accent) 38%, #ffffff) 50%, transparent) 0%, color-mix(in srgb, color-mix(in srgb, var(--halcyon-accent) 68%, #ffffff) 50%, transparent) 50%, color-mix(in srgb, color-mix(in srgb, var(--halcyon-accent) 92%, #ffffff) 50%, transparent) 100%)"
+  halcyon-sky-day: "linear-gradient(165deg, color-mix(in srgb, color-mix(in srgb, var(--halcyon-accent) 38%, #ffffff) 50%, transparent) 0%, color-mix(in srgb, color-mix(in srgb, var(--halcyon-accent) 68%, #ffffff) 50%, transparent) 50%, color-mix(in srgb, color-mix(in srgb, var(--halcyon-accent) 92%, #ffffff) 50%, transparent) 100%)"
+  halcyon-sky-evening: "linear-gradient(165deg, color-mix(in srgb, color-mix(in srgb, var(--halcyon-accent) 38%, #ffffff) 50%, transparent) 0%, color-mix(in srgb, color-mix(in srgb, var(--halcyon-accent) 68%, #ffffff) 50%, transparent) 50%, color-mix(in srgb, color-mix(in srgb, var(--halcyon-accent) 92%, #ffffff) 50%, transparent) 100%)"
+  halcyon-sky-night: "linear-gradient(165deg, color-mix(in srgb, color-mix(in srgb, var(--halcyon-accent) 38%, #ffffff) 50%, transparent) 0%, color-mix(in srgb, color-mix(in srgb, var(--halcyon-accent) 68%, #ffffff) 50%, transparent) 50%, color-mix(in srgb, color-mix(in srgb, var(--halcyon-accent) 92%, #ffffff) 50%, transparent) 100%)"
+  halcyon-sky-orb: "none"
+  # Vorhersage ohne eigene Box
+  halcyon-sky-panel: "transparent"
+  halcyon-sky-line: "transparent"
   halcyon-font: '"Figtree", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif'
   halcyon-font-display: '"Figtree", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif'
   halcyon-num-font: '"Figtree", -apple-system, BlinkMacSystemFont, sans-serif'
