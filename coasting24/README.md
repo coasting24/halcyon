@@ -10,7 +10,7 @@ Eigene Ergänzungen zu Halcyon, getrennt vom Original-Code, damit der Fork sich 
 
 ## Deutsche Übersetzung
 
-`translations/de.json` nach `<config>/halcyon/translations/de.json` kopieren und die Seite neu laden. Halcyon liest die Datei für alle, deren HA-Profil auf Deutsch steht.
+`translations/de.json` nach `<config>/halcyon/translations/de.json` kopieren und die Seite neu laden. Halcyon liest die Datei für alle, deren HA-Profil auf Deutsch steht. Stand: alle 1779 Texte von Halcyon 1.15.0, einschließlich Theme-Editor. Ältere Versionen ignorieren Texte, die sie nicht kennen.
 
 ## Themes
 
