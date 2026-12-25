@@ -176,6 +176,8 @@
     }
     _tone() {
       const band = this._bandEl; if (!band) return;
+      const wide = band.clientWidth, high = `${Math.floor(wide * 9 / 16)}px`; // whole pixels: half a pixel shows as a thin line under the film
+      if (wide && band.style.height !== high) { band.style.aspectRatio = "auto"; band.style.height = high; }
       let tone = this._h?.themes?.darkMode ? "dark" : "light";
       // white words need the dark film behind all of the card: further down the film fades into the light page
       if (tone === "light" && /night/.test(this.shadowRoot.querySelector(".bg[data-clip]")?.dataset.clip || "")) {

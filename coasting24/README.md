@@ -15,7 +15,7 @@ Eigene Ergänzungen zu Halcyon, getrennt vom Original-Code, damit der Fork sich 
 
 ## Eigene Karten
 
-`www/coasting24-cards.js` nach `<config>/www/` kopieren und unter Einstellungen > Dashboards > Ressourcen als JavaScript-Modul eintragen: `/local/coasting24-cards.js?v=6`. Danach stehen beide Karten in „Karte hinzufügen“.
+`www/coasting24-cards.js` nach `<config>/www/` kopieren und unter Einstellungen > Dashboards > Ressourcen als JavaScript-Modul eintragen: `/local/coasting24-cards.js?v=7`. Danach stehen beide Karten in „Karte hinzufügen“.
 
 | Karte | Unterschied zu Halcyon |
 | --- | --- |
