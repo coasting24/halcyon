@@ -35,6 +35,9 @@
 #            halcyon-sky-morning / -day / -evening / -night / -cloud / -rain / -snow / -storm (drawn skies, gradients), halcyon-sky-orb
 #            (none hides the sun and moon), halcyon-weather-sun, halcyon-media-art (a player without a picture),
 #            halcyon-control-shadow (round play and OK buttons), halcyon-kind-climate / -fan / -vacuum / -media / -lock / -ink (tiles that are on),
+#            halcyon-page (the page in the glass style, any CSS background), halcyon-media-shade (halcyon-shade, only behind a player),
+#            halcyon-media-blur (the blurred cover behind a player, 0 to 1), halcyon-button-shadow (the Modes card's buttons and the
+#            chosen room), halcyon-offline-line (around a large tile that is offline),
 #            halcyon-lamp-colors (on: a light that is on takes the lamp's own colour on the Room and Devices cards)
 #   Shape    halcyon-round (corner factor), halcyon-pill (pill ends, 999px; times halcyon-round), halcyon-circle (round buttons and icon wells, 50%), halcyon-line-width, halcyon-blur (glass blur factor), halcyon-weight-shift (e.g. -20 for lighter type)
 #   Space    halcyon-pad (padding inside cards, panes and tiles) and halcyon-gap (space between them), both factors of the Modern

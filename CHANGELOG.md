@@ -4,6 +4,10 @@ What changed in each release. Halcyon needs Home Assistant 2026.6 or newer.
 
 ## Unreleased
 
+### Added
+
+- **More settings for a theme of your own:** the page behind the cards in the glass style (`halcyon-page`), the shade and the blurred cover behind a player (`halcyon-media-shade`, `halcyon-media-blur`), the shadow of mode buttons and the chosen room (`halcyon-button-shadow`) and the line around an offline tile (`halcyon-offline-line`). Themes that leave them out look as before. See [Make your own theme](docs/themes/your-own-theme.md#skies-photos-players-and-kinds-of-device).
+
 ## 1.15.0 (2026-12-25)
 
 ### Added

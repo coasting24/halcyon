@@ -37,6 +37,7 @@ Every Halcyon look comes from the same named settings, called tokens:
 | `halcyon-warn` | doors left open and other warnings |
 | `halcyon-warn-text` | warning text; keep it at 4.5:1 or more against your surfaces |
 | `halcyon-round`, `halcyon-line-width`, `halcyon-blur` | corner roundness, hairlines, glass |
+| `halcyon-page` | the page behind the cards in the glass style, in place of the soft coloured light: any CSS background. It is drawn blurred |
 | `halcyon-scrim-filter` | what happens to the page behind an open dialog in the glass style, for example `blur(14px)` (none by default) |
 | `halcyon-pad`, `halcyon-gap` | space inside and between cards |
 | `halcyon-font`, `halcyon-font-display`, `halcyon-label-case` | type |
@@ -58,9 +59,13 @@ Ten of the eleven themes leave these out, and the cards then use their own colou
 | `halcyon-sky-panel`, `halcyon-sky-line` | panels on a sky or photo, such as the forecast strip on the Weather card, and the line around them |
 | `halcyon-sky-morning`, `-day`, `-evening`, `-night` | the drawn sky of the Weather and Welcome cards by the time of day: any CSS gradient |
 | `halcyon-sky-cloud`, `-rain`, `-snow`, `-storm` | the same, by the weather |
+| `halcyon-media-shade` | the same shade, only behind a player. Left out, it is `halcyon-shade` |
 | `halcyon-sky-orb` | `none` hides the sun and the moon in drawn skies |
 | `halcyon-weather-sun` | the sun icon |
 | `halcyon-media-art` | the background of a player without a picture |
+| `halcyon-media-blur` | how strong the blurred cover behind a player is, from `0` to `1` (`0.55` when left out) |
+| `halcyon-button-shadow` | the shadow of the buttons on the Modes card, on or off, and of the chosen room on the Devices card |
+| `halcyon-offline-line` | the line around a large tile whose device is offline. Left out, it is `halcyon-line` |
 | `halcyon-control-shadow` | the shadow under round play and OK buttons |
 | `halcyon-kind-climate`, `-fan`, `-vacuum`, `-media`, `-lock` | the tile of each kind of device while it's on |
 | `halcyon-kind-ink` | the text on those tiles |

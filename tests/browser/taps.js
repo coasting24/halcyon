@@ -77,6 +77,22 @@ for (const [id, service, more] of [
   ["vacuum.robot", "vacuum.start"], ["vacuum.upstairs", "vacuum.return_to_base"],
 ]) test(`Devices card: ${id} calls ${service}`, () => { tap(card("devices", { entities: [id] }), `[data-act=toggle][data-e="${id}"]`); called([service, on(id, more)]); });
 
+// ---------- Settings a theme can leave out
+test("Settings a theme can leave out: each is drawn where it says, and without them nothing changes", () => {
+  const root = document.documentElement, css = (el, sel, prop, part) => getComputedStyle(find(el, sel), part)[prop];
+  const looks = () => {
+    const mode = css(card("modes", { entities: ["scene.movie", "input_boolean.guests"] }), ".m", "boxShadow");
+    const d = card("devices", { style: "large", entities: [{ entity: "light.desk", room: "Office" }, { entity: "switch.kettle", room: "Kitchen" }] }, { "switch.kettle": "unavailable" });
+    return { mode, tab: css(d, ".tab.on", "boxShadow"), gone: css(d, ".dev.gone", "boxShadow") };
+  };
+  const own = { "--halcyon-button-shadow": "inset 0 0 0 1px rgb(4, 5, 6)", "--halcyon-offline-line": "rgb(7, 8, 9)" }, was = looks();
+  if (was.mode !== "none" || was.tab !== "none" || !was.gone.includes("rgba(127, 127, 127, 0.2)")) fail(`without them: ${show(was)}`);
+  try {
+    for (const [k, v] of Object.entries(own)) root.style.setProperty(k, v);
+    const now = looks(); if (!now.mode.includes("rgb(4, 5, 6)") || !now.tab.includes("rgb(4, 5, 6)") || !now.gone.includes("rgb(7, 8, 9)")) fail(show(now));
+  } finally { for (const k of Object.keys(own)) root.style.removeProperty(k); }
+});
+
 // ---------- Holding a tile
 const press = (el, type, more) => el.dispatchEvent(new PointerEvent(type, { bubbles: true, composed: true, cancelable: true, isPrimary: true, pointerId: 7, pointerType: "touch", button: type === "pointermove" ? -1 : 0, clientX: 50, clientY: 50, ...more }));
 async function hold(el, selector, ms = 560, move = 0) {
