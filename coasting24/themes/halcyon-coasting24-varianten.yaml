@@ -1,7 +1,8 @@
-# Farbvarianten von "Halcyon Teal Coasting24": alles gleich, nur die Akzentfarbe ist getauscht.
+# Farbvarianten von "Halcyon Teal": alles gleich, nur die Akzentfarbe ist getauscht.
 # Erzeugt aus halcyon-coasting.yaml; nach Änderungen am Original neu erzeugen.
 
-Halcyon Sage Coasting24:
+Halcyon Sage:
+  halcyon-author: Coasting24
   coasting24: "on"
   coasting24-wxband: "on"
   coasting24-wxicons: "on"
@@ -99,7 +100,8 @@ Halcyon Sage Coasting24:
       halcyon-warn: "#f0a93a"
       halcyon-warn-text: "#f6c46e"
 
-Halcyon Lavender Coasting24:
+Halcyon Lavender:
+  halcyon-author: Coasting24
   coasting24: "on"
   coasting24-wxband: "on"
   coasting24-wxicons: "on"
@@ -197,7 +199,8 @@ Halcyon Lavender Coasting24:
       halcyon-warn: "#f0a93a"
       halcyon-warn-text: "#f6c46e"
 
-Halcyon Amber Coasting24:
+Halcyon Amber:
+  halcyon-author: Coasting24
   coasting24: "on"
   coasting24-wxband: "on"
   coasting24-wxicons: "on"
@@ -295,7 +298,8 @@ Halcyon Amber Coasting24:
       halcyon-warn: "#f0a93a"
       halcyon-warn-text: "#f6c46e"
 
-Halcyon Blue Coasting24:
+Halcyon Blue:
+  halcyon-author: Coasting24
   coasting24: "on"
   coasting24-wxband: "on"
   coasting24-wxicons: "on"

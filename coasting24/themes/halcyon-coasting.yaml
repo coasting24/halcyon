@@ -2,7 +2,8 @@
 # Den farbigen Hintergrund malt Halcyon im Glass-Stil aus halcyon-accent, -purple,
 # -cyan, -orange und -teal. Hier neutral wie GlassHome: helle Mitte, dunklere Ränder.
 # Nach jeder Änderung: Entwicklerwerkzeuge > YAML > Themes neu laden.
-Halcyon Teal Coasting24:
+Halcyon Teal:
+  halcyon-author: Coasting24
   coasting24: "on"
   coasting24-wxband: "on"
   coasting24-wxicons: "on"

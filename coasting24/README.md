@@ -37,7 +37,7 @@ Beide nehmen dieselben Optionen wie `halcyon-welcome-card` und `halcyon-weather-
    ```
 
    `www/halcyon-coasting-bg.js` nach `<config>/www/` kopieren und HA neu starten. Nach jeder Änderung am Modul die Zahl hinter `?v=` erhöhen.
-3. Im Theme-Menü von Halcyon erscheinen die Varianten als Farbkacheln.
+3. Im Theme-Menü von Halcyon erscheinen die Varianten als Farbkacheln, zum Beispiel „Teal by Coasting24“. Den Zusatz bildet Halcyon aus `halcyon-author`.
 
 Die Themes erwarten Hintergrundbilder unter `/local/halcyon-bg.webp` und `/local/halcyon-bg-<farbe>.webp` (sage, lavender, amber, blue). Die Bilder liegen nicht im Repo; ohne sie bleibt der Verlauf ohne Foto.
 
