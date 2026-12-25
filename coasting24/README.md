@@ -15,12 +15,14 @@ Eigene Ergänzungen zu Halcyon, getrennt vom Original-Code, damit der Fork sich 
 
 ## Eigene Karten
 
-`www/coasting24-cards.js` nach `<config>/www/` kopieren und unter Einstellungen > Dashboards > Ressourcen als JavaScript-Modul eintragen: `/local/coasting24-cards.js?v=1`. Danach stehen beide Karten in „Karte hinzufügen“.
+`www/coasting24-cards.js` nach `<config>/www/` kopieren und unter Einstellungen > Dashboards > Ressourcen als JavaScript-Modul eintragen: `/local/coasting24-cards.js?v=2`. Danach stehen beide Karten in „Karte hinzufügen“.
 
 | Karte | Unterschied zu Halcyon |
 | --- | --- |
 | `custom:coasting24-welcome-card` | Glasrand wie bei den übrigen Karten, hellerer Himmel, quadratisches Cover |
 | `custom:coasting24-weather-card` | Ohne Kasten, der Wetterfilm läuft als Band hinter dem Dashboard, gezeichnete Wettersymbole, auch im Popup |
+
+Bei der Begrüßung kommt `only_active: true` dazu: Fenster, Alarm, Schlösser oder Personen erscheinen nur, wenn etwas offen, scharf oder jemand da ist. Messwerte wie Temperaturen stehen immer da. Es wird nur eine Reihe gezeigt, Wichtiges also nach vorn. In Halcyons eigenem Zuhause-Dashboard geht die Karte über `cards: welcome: type: custom:coasting24-welcome-card`.
 
 Beide nehmen dieselben Optionen wie `halcyon-welcome-card` und `halcyon-weather-card`. Bei der Wetterkarte kommt `band: false` dazu: dann bleibt der Film in der Karte. Bei mehreren Wetterkarten auf einer Seite bekommt die erste den Film. Halcyon muss installiert sein, das zusätzliche Modul brauchen die Karten nicht.
 

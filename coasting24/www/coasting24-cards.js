@@ -19,8 +19,25 @@
     .card:has(> hui-card > coasting24-welcome-card[np][narrow]) { grid-row:auto !important; height:auto !important; }
     @container (max-width:600px) { .card:has(> hui-card > coasting24-welcome-card[phead]) { grid-row:auto !important; height:auto !important; } }
     @media (max-width:640px) { .card:has(> hui-card > coasting24-welcome-card:is([pnow], [pmedia]):not([np])) { grid-row:auto !important; height:auto !important; } }`);
+  // only_active: a small reading with nothing going on stays away: a closed window, an alarm that is off, nobody at home.
+  // Sensors with a number, such as a temperature, always show
+  const QUIET = new Set(["off", "closed", "locked", "disarmed", "not_home", "idle", "standby", "paused", "docked", "0", "", "unavailable", "unknown"]);
+  const idOf = (x) => (typeof x === "string" ? x : x?.entity);
   class Coasting24Welcome extends Welcome {
     static getStubConfig(hass) { return { ...Welcome.getStubConfig(hass), type: "custom:coasting24-welcome-card" }; }
+    static getConfigForm() {
+      const f = Welcome.getConfigForm(), at = f.schema.findIndex((x) => x.name === "entities") + 1;
+      return { ...f, schema: [...f.schema.slice(0, at), { name: "only_active", selector: { boolean: {} } }, ...f.schema.slice(at)],
+        computeLabel: (s, ...a) => (s.name === "only_active" ? "Small readings only while active" : f.computeLabel(s, ...a)),
+        computeHelper: (s, ...a) => (s.name === "only_active" ? "A closed window or an alarm that is off stays away. Temperatures and other numbers always show." : f.computeHelper(s, ...a)) };
+    }
+    _html() {
+      const c = this._c;
+      if (!c.only_active) return super._html();
+      const active = (x) => { const id = idOf(x), s = this._h.states[id]; return /^(sensor|number|input_number)\./.test(id || "") || (s && !QUIET.has(s.state)); };
+      this._c = { ...c, entities: (c.entities || []).filter(active) };
+      try { return super._html(); } finally { this._c = c; }
+    }
     connectedCallback() {
       super.connectedCallback?.();
       const root = this.closest("hui-card")?.getRootNode();
