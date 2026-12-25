@@ -12,11 +12,11 @@ Eigene Ergänzungen zu Halcyon, getrennt vom Original-Code, damit der Fork sich 
 
 ## Deutsche Übersetzung
 
-`translations/de.json` nach `<config>/halcyon/translations/de.json` kopieren und die Seite neu laden. Halcyon liest die Datei für alle, deren HA-Profil auf Deutsch steht. Stand: alle 1779 Texte von Halcyon 1.15.0, einschließlich Theme-Editor. Ältere Versionen ignorieren Texte, die sie nicht kennen.
+`translations/de.json` nach `<config>/halcyon/translations/de.json` kopieren und die Seite neu laden. Halcyon liest die Datei für alle, deren HA-Profil auf Deutsch steht. Stand: alle 1858 Texte von Halcyon 1.15.1-beta.2, einschließlich Theme-Editor. Ältere Versionen ignorieren Texte, die sie nicht kennen.
 
 ## Eigene Karten
 
-**Ab Halcyon 1.15.1-beta.1 nicht mehr nötig:** Halcyon bringt beide Karten selbst mit, als `custom:halcyon-welcome-glass-card` und `custom:halcyon-weather-backdrop-card` (farbige Symbole mit `color_icons: true`).
+**Ab Halcyon 1.15.1-beta.1 nicht mehr nötig:** Halcyon bringt beide Karten selbst mit, als `custom:halcyon-welcome-glass-card` und `custom:halcyon-weather-backdrop-card` (farbige Symbole mit `color_icons: true`, bei der Wetterkarte ohne Rahmen erst ab 1.15.1-beta.2).
 
 `www/coasting24-cards.js` nach `<config>/www/` kopieren und unter Einstellungen > Dashboards > Ressourcen als JavaScript-Modul eintragen: `/local/coasting24-cards.js?v=7`. Danach stehen beide Karten in „Karte hinzufügen“.
 
@@ -100,4 +100,4 @@ Das CSS setzt den Schalter als Pille rechts neben die Raum-Tabs. Bei `style: lar
 .tog.k-input_boolean .ds { display: none; }
 ```
 
-Getestet mit Halcyon 1.15.1-beta.1 und Home Assistant 2026.12.
+Getestet mit Halcyon 1.15.1-beta.2 und Home Assistant 2026.12.
