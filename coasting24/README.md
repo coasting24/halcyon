@@ -87,4 +87,4 @@ Das CSS setzt den Schalter als Pille rechts neben die Raum-Tabs. Bei `style: lar
 .tog.k-input_boolean .ds { display: none; }
 ```
 
-Getestet mit Halcyon 1.13.1 und Home Assistant 2026.12.
+Getestet mit Halcyon 1.15.0 und Home Assistant 2026.12.
