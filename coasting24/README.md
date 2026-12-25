@@ -6,11 +6,23 @@ Eigene Ergänzungen zu Halcyon, getrennt vom Original-Code, damit der Fork sich 
 | --- | --- |
 | `translations/de.json` | Vollständige deutsche Übersetzung aller Kartentexte |
 | `themes/` | Glas-Themes im GlassHome-Stil: Teal, Sage, Lavender, Amber, Blue |
+| `www/coasting24-cards.js` | Zwei eigene Karten: Begrüßung und Wetter im Coasting24-Look. Die Karten von Halcyon bleiben unverändert |
 | `www/halcyon-coasting-bg.js` | Modul für das, was ein Theme allein nicht kann: Hintergrundbild, Wetterband, Wettersymbole, Feinschliff einzelner Karten und den Filter auf allen Raum-Tabs |
 
 ## Deutsche Übersetzung
 
 `translations/de.json` nach `<config>/halcyon/translations/de.json` kopieren und die Seite neu laden. Halcyon liest die Datei für alle, deren HA-Profil auf Deutsch steht. Stand: alle 1779 Texte von Halcyon 1.15.0, einschließlich Theme-Editor. Ältere Versionen ignorieren Texte, die sie nicht kennen.
+
+## Eigene Karten
+
+`www/coasting24-cards.js` nach `<config>/www/` kopieren und unter Einstellungen > Dashboards > Ressourcen als JavaScript-Modul eintragen: `/local/coasting24-cards.js?v=1`. Danach stehen beide Karten in „Karte hinzufügen“.
+
+| Karte | Unterschied zu Halcyon |
+| --- | --- |
+| `custom:coasting24-welcome-card` | Glasrand wie bei den übrigen Karten, hellerer Himmel, quadratisches Cover |
+| `custom:coasting24-weather-card` | Ohne Kasten, der Wetterfilm läuft als Band hinter dem Dashboard, gezeichnete Wettersymbole, auch im Popup |
+
+Beide nehmen dieselben Optionen wie `halcyon-welcome-card` und `halcyon-weather-card`. Bei der Wetterkarte kommt `band: false` dazu: dann bleibt der Film in der Karte. Bei mehreren Wetterkarten auf einer Seite bekommt die erste den Film. Halcyon muss installiert sein, das zusätzliche Modul brauchen die Karten nicht.
 
 ## Themes
 

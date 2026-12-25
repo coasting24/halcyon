@@ -7,6 +7,11 @@ Halcyon Teal Coasting24:
   coasting24-wxband: "on"
   coasting24-wxicons: "on"
   halcyon-extends: Glass
+  # Für die vorgeschlagenen Theme-Variablen (Branch feat/theme-tokens). Halcyon 1.15.0 kennt sie noch nicht und übergeht sie
+  halcyon-media-blur: "0.35"
+  halcyon-media-shade: "rgba(0, 0, 0, 0.4)"
+  halcyon-button-shadow: "var(--halcyon-tile-shadow)"
+  halcyon-offline-line: "var(--ha-card-border-color)"
   halcyon-author: Coasting24
   # Begrüßung (und gezeichneter Himmel) in der Akzentfarbe, halb durchsichtig, ohne Sonne/Mond
   halcyon-sky-morning: "linear-gradient(165deg, color-mix(in srgb, color-mix(in srgb, var(--halcyon-accent) 38%, #ffffff) 50%, transparent) 0%, color-mix(in srgb, color-mix(in srgb, var(--halcyon-accent) 68%, #ffffff) 50%, transparent) 50%, color-mix(in srgb, color-mix(in srgb, var(--halcyon-accent) 92%, #ffffff) 50%, transparent) 100%)"
@@ -27,6 +32,7 @@ Halcyon Teal Coasting24:
       # Seitenbild wie GlassHome (Bild + Vignette), gesetzt über /local/halcyon-coasting-bg.js
       coasting-page: "on"
       coasting-page-bg: "radial-gradient(75% 70% at 50% 45%, rgba(0,0,0,0) 40%, rgba(0,0,0,0.59) 100%), url('/local/halcyon-bg.webp') center / cover no-repeat"
+      halcyon-page: "var(--coasting-page-bg)"
       # GlassHome-Formel (.glass): 1-px-Rand, je eine feine Lichtkante
       # an Licht- und Gegenseite, weicher Schein oben innen, leichter Schatten unten innen,
       # Glanz oben rechts, schräger Schatten außen nach links unten, Blur ~23 px.
