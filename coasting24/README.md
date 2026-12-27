@@ -12,7 +12,7 @@ Eigene Ergänzungen zu Halcyon, getrennt vom Original-Code, damit der Fork sich 
 
 ## Deutsche Übersetzung
 
-`translations/de.json` nach `<config>/halcyon/translations/de.json` kopieren und die Seite neu laden. Halcyon liest die Datei für alle, deren HA-Profil auf Deutsch steht. Stand: alle 1858 Texte von Halcyon 1.15.1-beta.2, einschließlich Theme-Editor. Ältere Versionen ignorieren Texte, die sie nicht kennen.
+`translations/de.json` nach `<config>/halcyon/translations/de.json` kopieren und die Seite neu laden. Halcyon liest die Datei für alle, deren HA-Profil auf Deutsch steht. Stand: alle 1868 Texte von Halcyon 1.15.1-beta.4, einschließlich Theme-Editor. Dazu kommen Texte für Funktionen, die noch nicht in Halcyon sind: die Sprüche (Quips) der Begrüßungs- und Wetterkarten und das Bearbeiten von To-dos. Ältere Versionen ignorieren Texte, die sie nicht kennen.
 
 ## Eigene Karten
 
